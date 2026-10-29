@@ -3,14 +3,41 @@ services:
     build:
       context: .
       dockerfile: dockerfile
+    ports:
+      - "${APP_PORT:-8080}:80"
     env_file:
-      - .env
+      - path: .env
+        required: false
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_NAME: ${APP_NAME:-SIGPS}
+      APP_KEY: ${APP_KEY:?Set APP_KEY in .env or deployment environment}
+      APP_URL: ${APP_URL:?Set APP_URL in .env or deployment environment}
+      APP_LOCALE: ${APP_LOCALE:-es}
+      APP_FALLBACK_LOCALE: ${APP_FALLBACK_LOCALE:-es}
+      DB_CONNECTION: ${DB_CONNECTION:-pgsql}
+      DB_HOST: ${DB_HOST:?Set DB_HOST in .env or deployment environment}
+      DB_PORT: ${DB_PORT:-5432}
+      DB_DATABASE: ${DB_DATABASE:?Set DB_DATABASE in .env or deployment environment}
+      DB_USERNAME: ${DB_USERNAME:?Set DB_USERNAME in .env or deployment environment}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env or deployment environment}
+      LOG_CHANNEL: ${LOG_CHANNEL:-stack}
+      LOG_LEVEL: ${LOG_LEVEL:-warning}
+      SESSION_DRIVER: ${SESSION_DRIVER:-database}
+      SESSION_LIFETIME: ${SESSION_LIFETIME:-120}
+      SESSION_ENCRYPT: ${SESSION_ENCRYPT:-true}
+      QUEUE_CONNECTION: ${QUEUE_CONNECTION:-database}
+      CACHE_STORE: ${CACHE_STORE:-database}
+      MAIL_MAILER: ${MAIL_MAILER:-log}
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-no-reply@example.com}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-SIGPS}
     volumes:
       - storage_app:/var/www/storage/app
       - storage_logs:/var/www/storage/logs
     restart: unless-stopped
     networks:
-      - dokploy-network
+      - app-network
 
 volumes:
   storage_app:
@@ -19,5 +46,6 @@ volumes:
     driver: local
 
 networks:
-  dokploy-network:
-    external: true
+  app-network:
+    name: ${DOCKER_NETWORK_NAME:-sigps-network}
+    external: ${DOCKER_NETWORK_EXTERNAL:-false}

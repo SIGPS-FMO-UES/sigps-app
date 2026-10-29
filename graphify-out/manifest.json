@@ -144,10 +144,10 @@
     "semantic_hash": ""
   },
   "docker/entrypoint.sh": {
-    "mtime": 1783295946.8327906,
-    "seen": 1791988031.6328793,
-    "ast_hash": "7dd295762b2b51d46517ff3beb895bb4",
-    "semantic_hash": "7dd295762b2b51d46517ff3beb895bb4"
+    "mtime": 1795992781.8873415,
+    "seen": 1795992898.6199594,
+    "ast_hash": "69e53e88999f5a9f9da83468cdcf2307",
+    "semantic_hash": ""
   },
   "package.json": {
     "mtime": 1787675219.0,
@@ -168,10 +168,10 @@
     "semantic_hash": "b519d08ef66fd54910edbedba6181ec2"
   },
   "resources/views/welcome.blade.php": {
-    "mtime": 1787675219.0,
-    "seen": 1791988031.6328819,
-    "ast_hash": "1a03818ea91deb4f3989c6c994e5867c",
-    "semantic_hash": "1a03818ea91deb4f3989c6c994e5867c"
+    "mtime": 1795985600.135181,
+    "seen": 1795992898.619985,
+    "ast_hash": "7e6262e5cef2eca2a90e054b0cc9ae56",
+    "semantic_hash": ""
   },
   "routes/console.php": {
     "mtime": 1787675219.0,
@@ -180,9 +180,9 @@
     "semantic_hash": "3c6ce2e6d16444282b24a9aa63885563"
   },
   "routes/web.php": {
-    "mtime": 1793251154.3796506,
-    "seen": 1793251326.99107,
-    "ast_hash": "3154abb96c902cfe7eb733e43311ac15",
+    "mtime": 1795990670.357723,
+    "seen": 1795992898.6199875,
+    "ast_hash": "02da46049585e528fd3c0cb8af20d65c",
     "semantic_hash": ""
   },
   "tests/Feature/ExampleTest.php": {
@@ -366,15 +366,15 @@
     "semantic_hash": ""
   },
   "resources/views/auth/login.blade.php": {
-    "mtime": 1792730109.301199,
-    "seen": 1792730439.853875,
-    "ast_hash": "d352fadd3bf0fefe651e0ffce6ec2ea4",
+    "mtime": 1795985550.7333312,
+    "seen": 1795992898.6199675,
+    "ast_hash": "98dedd8e7e43d0a27473f19632c1aa8b",
     "semantic_hash": ""
   },
   "resources/views/auth/perfil.blade.php": {
-    "mtime": 1792631581.472826,
-    "seen": 1792631591.7109003,
-    "ast_hash": "3932c60b0777906fcef84672562d641a",
+    "mtime": 1795985563.9285803,
+    "seen": 1795992898.6199682,
+    "ast_hash": "7f264a6fcc3cfb980ce102d681813e8b",
     "semantic_hash": ""
   },
   "app/Http/Controllers/Admin/AreaConocimientoController.php": {
@@ -408,9 +408,9 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/Ups/BandejaExpedientesController.php": {
-    "mtime": 1793159656.5944808,
-    "seen": 1793159964.7315795,
-    "ast_hash": "bf359d22eeed3805ea969e2d1d26effc",
+    "mtime": 1795990670.3587804,
+    "seen": 1795992898.6198833,
+    "ast_hash": "43f370b17d506ab2379227ed3ee6a15d",
     "semantic_hash": ""
   },
   "app/Http/Controllers/Ups/ControlPlazosController.php": {
@@ -456,9 +456,9 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/Ups/ProyectoController.php": {
-    "mtime": 1793242014.9852912,
-    "seen": 1793242061.8228323,
-    "ast_hash": "470733612e5ceb95be5e3fc59a9a3b69",
+    "mtime": 1795990670.361723,
+    "seen": 1795992898.6198928,
+    "ast_hash": "8d9b5036c90e36700e5c4c10e108f3cd",
     "semantic_hash": ""
   },
   "app/Http/Controllers/Ups/UpsDashboardController.php": {
@@ -570,9 +570,9 @@
     "semantic_hash": ""
   },
   "resources/views/layouts/portal.blade.php": {
-    "mtime": 1793247917.31262,
-    "seen": 1793247946.4209971,
-    "ast_hash": "7b8f97a4925b7d3af08add35613d0f9b",
+    "mtime": 1795991649.886564,
+    "seen": 1795992898.6199713,
+    "ast_hash": "844b014efd22a2755e793a98c0ba110e",
     "semantic_hash": ""
   },
   "resources/views/publico/formatos/index.blade.php": {
@@ -588,15 +588,15 @@
     "semantic_hash": ""
   },
   "resources/views/ups/dashboard.blade.php": {
-    "mtime": 1793247902.241796,
-    "seen": 1793247946.4210012,
-    "ast_hash": "68ddede8b5e66a3f51d02a47d713cfee",
+    "mtime": 1795991628.7160013,
+    "seen": 1795992898.619974,
+    "ast_hash": "48a59ef46276a7b5cd80f22bbe3353d8",
     "semantic_hash": ""
   },
   "resources/views/ups/estadisticas/index.blade.php": {
-    "mtime": 1793249333.1590118,
-    "seen": 1793249377.9025207,
-    "ast_hash": "db39b8289523d97873aec50612c7450d",
+    "mtime": 1795988425.3497114,
+    "seen": 1795992898.6199746,
+    "ast_hash": "638ffb4fed41ad80844c77fb04d7818b",
     "semantic_hash": ""
   },
   "resources/views/ups/estudiantes/create.blade.php": {
@@ -612,9 +612,9 @@
     "semantic_hash": ""
   },
   "resources/views/ups/estudiantes/index.blade.php": {
-    "mtime": 1793068159.7952821,
-    "seen": 1793069490.494969,
-    "ast_hash": "10959f1c30489740192c406bee4d1447",
+    "mtime": 1795988149.9841568,
+    "seen": 1795992898.6199768,
+    "ast_hash": "a36b4997b554744c35be122ca6735282",
     "semantic_hash": ""
   },
   "resources/views/ups/estudiantes/show.blade.php": {
@@ -660,9 +660,9 @@
     "semantic_hash": ""
   },
   "resources/views/ups/proyectos/form.blade.php": {
-    "mtime": 1792993318.3535264,
-    "seen": 1792993368.6189277,
-    "ast_hash": "881818db3fa7e9fd9c46c947ceb17185",
+    "mtime": 1795988908.7129817,
+    "seen": 1795992898.6199825,
+    "ast_hash": "e70d608db373a5e165885c6c993c3dea",
     "semantic_hash": ""
   },
   "resources/views/ups/proyectos/historial.blade.php": {
@@ -672,15 +672,15 @@
     "semantic_hash": ""
   },
   "resources/views/ups/proyectos/index.blade.php": {
-    "mtime": 1793074659.6622634,
-    "seen": 1793074661.8267567,
-    "ast_hash": "00babd9628db240350a231428975ac48",
+    "mtime": 1795988394.3754232,
+    "seen": 1795992898.619984,
+    "ast_hash": "6d18e6b7cea896fa6538a4164a2d55a2",
     "semantic_hash": ""
   },
   "resources/views/ups/proyectos/show.blade.php": {
-    "mtime": 1793252056.4860919,
-    "seen": 1793252087.077003,
-    "ast_hash": "6c1238e9a0838b1eb2efaaa901d18783",
+    "mtime": 1795990670.3613756,
+    "seen": 1795992898.6199844,
+    "ast_hash": "15707b38c0a264267968ad33e0231a31",
     "semantic_hash": ""
   },
   "app/Http/Controllers/Api/V1/AuditoriaApiController.php": {
@@ -861,6 +861,24 @@
     "mtime": 1792994272.7778494,
     "seen": 1793068145.1110291,
     "ast_hash": "57dc658c80d4a1aa6545288ab16d22a4",
+    "semantic_hash": ""
+  },
+  "resources/views/layouts/partials/sidebar-styles.blade.php": {
+    "mtime": 1795991620.6702495,
+    "seen": 1795992898.6199694,
+    "ast_hash": "d9eb79eb99201c9d5c03cb32909f11d2",
+    "semantic_hash": ""
+  },
+  "resources/views/layouts/partials/sidebar.blade.php": {
+    "mtime": 1795989649.009619,
+    "seen": 1795992898.6199703,
+    "ast_hash": "8f0fb7606e784265ac554623183bc3e9",
+    "semantic_hash": ""
+  },
+  "tests/Feature/Http/Controllers/Ups/BandejaExpedientesControllerTest.php": {
+    "mtime": 1795990698.0494184,
+    "seen": 1795992898.619989,
+    "ast_hash": "35ac747e4c33e1d690cf94a7be4c40d9",
     "semantic_hash": ""
   }
 }

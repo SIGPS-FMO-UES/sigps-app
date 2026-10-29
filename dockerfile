@@ -7,7 +7,7 @@ WORKDIR /app
 ENV NODE_OPTIONS="--max-old-space-size=2048"
 
 # Copiar archivos de configuración
-COPY package.json package-lock.json* ./
+COPY package*.json ./
 COPY vite.config.js ./
 
 # Instalar dependencias de Node
@@ -25,7 +25,7 @@ COPY app ./app
 RUN npm run build
 
 # Etapa 2: Imagen principal de PHP
-FROM php:8.4-fpm
+FROM php:8.5-fpm
 
 # Instalar dependencias del sistema
 RUN apt-get update && apt-get install -y \
@@ -33,6 +33,7 @@ RUN apt-get update && apt-get install -y \
     curl \
     libpng-dev \
     libonig-dev \
+    libpq-dev \
     libxml2-dev \
     libzip-dev \
     zip \
@@ -43,7 +44,7 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 # Instalar extensiones de PHP
-RUN docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd zip opcache
+RUN docker-php-ext-install pdo_mysql pdo_pgsql mbstring exif pcntl bcmath gd zip opcache
 
 # Copiar configuración personalizada de PHP
 COPY docker/php.ini /usr/local/etc/php/conf.d/custom.ini

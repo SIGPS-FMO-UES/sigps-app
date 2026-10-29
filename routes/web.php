@@ -56,6 +56,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/notificaciones/{id}/leida', [NotificacionController::class, 'marcarLeida'])->name('notificaciones.leida');
         Route::post('/notificaciones/leidas', [NotificacionController::class, 'marcarTodasLeidas'])->name('notificaciones.leidas-todas');
         Route::post('/proyectos/{id}/admitir-fase', [BandejaExpedientesController::class, 'admitirFase'])->whereNumber('id')->name('proyectos.admitirFase');
+        Route::post('/proyectos/{id}/retroceder-fase', [BandejaExpedientesController::class, 'retrocederFase'])->whereNumber('id')->name('proyectos.retrocederFase');
         Route::post('/proyectos/{id}/finalizar', [BandejaExpedientesController::class, 'finalizar'])->whereNumber('id')->name('proyectos.finalizar');
         Route::post('/proyectos/{id}/fases/{fase}/observaciones', [BandejaExpedientesController::class, 'guardarObservaciones'])->whereNumber('id')->name('proyectos.fase.observaciones');
         Route::get('/proyectos/{id}/expediente', [DocumentoProyectoController::class, 'index'])->whereNumber('id')->name('proyectos.documentos');

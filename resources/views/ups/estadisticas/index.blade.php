@@ -5,7 +5,7 @@
 @section('subtitle', 'Proyectos, estudiantes y certificaciones de Proyección Social.')
 
 @section('page-actions')
-    <div style="display:flex;align-items:center;gap:10px;">
+    <div class="stats-page-actions" style="display:flex;align-items:center;gap:10px;">
         <button type="button" class="btn btn-primary" onclick="modalExportar.open()" title="Exportar estadísticas y reportes oficiales en Excel (.xlsx) o CSV">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -1075,6 +1075,72 @@
         }
         .stats-hub .stats-more > summary span:first-child { flex: 1 1 calc(100% - 36px); }
         .stats-hub .stats-more > summary span:nth-child(2) { display: none; }
+    }
+
+    .stats-hub {
+        --stats-font-small: clamp(14px, .84rem + .1vw, 15px);
+        --stats-font-body: clamp(15px, .9rem + .15vw, 17px);
+        --stats-font-heading: clamp(17px, 1rem + .25vw, 20px);
+    }
+    .stats-page-actions .btn {
+        min-height: 44px;
+        font-size: clamp(15px, .9rem + .15vw, 17px);
+    }
+    .stats-hub .tab-btn,
+    .stats-hub .filter-disclosure > summary,
+    .stats-hub .filter-title,
+    .stats-hub .filter-field label,
+    .stats-hub .filter-field select,
+    .stats-hub .filter-field input,
+    .stats-hub .filter-actions .btn,
+    .stats-hub .table-search-input,
+    .stats-hub .density-btn {
+        font-size: var(--stats-font-body) !important;
+    }
+    .stats-hub .tab-badge,
+    .stats-hub .chip,
+    .stats-hub .kpi-label,
+    .stats-hub .kpi-subtext,
+    .stats-hub .visual-card-head small,
+    .stats-hub .phase-title,
+    .stats-hub .phase-item small,
+    .stats-hub .phase-item strong,
+    .stats-hub .area-bar-info,
+    .stats-hub .insight-label,
+    .stats-hub .insight-desc,
+    .stats-hub .card-head small,
+    .stats-hub .cert-metadata,
+    .stats-hub .cert-extra-details > summary,
+    .stats-hub .cert-extra-details > div,
+    .stats-hub .status-entregada,
+    .stats-hub .status-sin-entregar,
+    .stats-hub .rank-badge,
+    .stats-hub .badge {
+        font-size: var(--stats-font-small) !important;
+    }
+    .stats-hub .filter-title > span:last-child,
+    .stats-hub .stats-more > summary span:nth-child(2) {
+        font-size: var(--stats-font-small) !important;
+    }
+    .stats-hub .kpi-number {
+        font-size: clamp(32px, 2rem + .3vw, 38px) !important;
+    }
+    .stats-hub .visual-card-head h3,
+    .stats-hub .mined-banner-text h2,
+    .stats-hub .card-head h2 {
+        font-size: var(--stats-font-heading) !important;
+    }
+    .stats-hub .mined-banner-text p,
+    .stats-hub .insight-val,
+    .stats-hub .stats-more > summary,
+    .stats-hub .table td,
+    .stats-hub .table th,
+    .stats-hub .table td strong {
+        font-size: var(--stats-font-body) !important;
+    }
+    .stats-hub .table td .badge,
+    .stats-hub .table td .rank-badge {
+        font-size: var(--stats-font-small) !important;
     }
 </style>
 
@@ -2572,6 +2638,22 @@
     .export-option-card input[type="radio"] {
         margin-top: 3px;
         accent-color: #1b365d;
+    }
+    .modal-card {
+        font-size: clamp(15px, .9rem + .15vw, 17px);
+    }
+    .modal-header h3 {
+        font-size: clamp(18px, 1.05rem + .25vw, 21px);
+    }
+    .modal-body label,
+    .modal-body select,
+    .modal-body > div[style*="font-size"],
+    .export-option-card strong,
+    .export-option-card span,
+    .export-option-card p,
+    .modal-body small,
+    .modal-footer .btn {
+        font-size: clamp(14px, .84rem + .1vw, 15px) !important;
     }
 </style>
 @endsection

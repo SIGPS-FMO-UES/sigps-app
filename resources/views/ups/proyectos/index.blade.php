@@ -367,11 +367,60 @@
         max-width: 420px;
         margin: 0 0 10px;
     }
+
+    .projects-index {
+        --projects-font-small: clamp(14px, .84rem + .1vw, 15px);
+        --projects-font-base: clamp(15px, .9rem + .15vw, 17px);
+        --projects-font-heading: clamp(17px, 1rem + .25vw, 20px);
+        font-size: var(--projects-font-base);
+    }
+    .projects-index .triaje-chip-title,
+    .projects-index .order-select-wrap label,
+    .projects-index .secondary-filters-box summary,
+    .projects-index .secondary-filters-grid .field label,
+    .projects-index .student-subline,
+    .projects-index .student-more,
+    .projects-index .area-title,
+    .projects-index .subtext-item,
+    .projects-index .priority-plazo,
+    .projects-index .empty-state-desc,
+    .projects-index .card-head .muted,
+    .projects-index .pagination {
+        font-size: var(--projects-font-small) !important;
+    }
+    .projects-index .omnibar-input-wrap input,
+    .projects-index .order-select-wrap select,
+    .projects-index .secondary-filters-grid .field select,
+    .projects-index .secondary-filters-grid .field input,
+    .projects-index .table,
+    .projects-index .table th,
+    .projects-index .table td,
+    .projects-index .btn,
+    .projects-index .table a.btn-action-urgente,
+    .projects-index .table a.btn-action-tramite,
+    .projects-index .table a.btn-action-normal,
+    .projects-index .table a.btn.btn-primary {
+        font-size: var(--projects-font-base) !important;
+    }
+    .projects-index .project-num-badge,
+    .projects-index .badge {
+        font-size: var(--projects-font-small) !important;
+    }
+    .projects-index .project-title-link {
+        font-size: var(--projects-font-base) !important;
+    }
+    .projects-index .triaje-chip-count {
+        font-size: clamp(20px, 1.2rem + .2vw, 23px);
+    }
+    .projects-index .empty-state-title {
+        font-size: var(--projects-font-heading);
+    }
 </style>
 
 <!-- ============================================== -->
 <!-- 1. PESTAÑAS / CHIPS DE TRIAJE OPERATIVO        -->
 <!-- ============================================== -->
+<div class="projects-index">
 <div class="triaje-chips-container" role="tablist" aria-label="Filtro rápido de triaje">
     <!-- Chip: Todos -->
     <a href="{{ route('ups.proyectos.index', array_merge(request()->except('page'), ['triaje' => 'todos'])) }}"
@@ -722,4 +771,5 @@
         </div>
     @endif
 </section>
+</div>
 @endsection

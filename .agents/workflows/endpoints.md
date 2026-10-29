@@ -221,6 +221,7 @@ Rutas orientadas a la interfaz web de la Unidad de Proyección Social, con rende
 | `GET` | `/ups/dashboard` | `ups.dashboard` | `Ups\UpsDashboardController@index` | `auth`, `role:auxiliar_ups|jefe_ups` | Vista `ups.dashboard`: KPIs de expedientes recibidos, plazos críticos y certificaciones pendientes. |
 | `GET` | `/ups/bandeja` | `ups.bandeja.index` | `Ups\BandejaExpedientesController@index` | `auth`, `role:auxiliar_ups|jefe_ups` | Vista `ups.bandeja`: Bandeja central de expedientes remitidos por carreras con aval académico. |
 | `POST` | `/ups/proyectos/{id}/admitir-fase` | `ups.proyectos.admitirFase` | `Ups\BandejaExpedientesController@admitirFase` | `auth`, `role:auxiliar_ups|jefe_ups` | Registra la admisión formal de la fase en curso ([PRO-01]). |
+| `POST` | `/ups/proyectos/{id}/retroceder-fase` | `ups.proyectos.retrocederFase` | `Ups\BandejaExpedientesController@retrocederFase` | `auth`, `role:auxiliar_ups|jefe_ups` | Regresa a la fase previa si el expediente sigue en trámite y registra el movimiento en su historial. |
 | `POST` | `/ups/proyectos/{id}/finalizar` | `ups.proyectos.finalizar` | `Ups\BandejaExpedientesController@finalizar` | `auth`, `role:jefe_ups` | Marca el proyecto como finalizado tras verificar el cumplimiento de todas las fases ([RN-08]). |
 | `GET` | `/ups/proyectos/{id}/historial` | `ups.proyectos.historial` | `Ups\BandejaExpedientesController@historial` | `auth`, `role:auxiliar_ups|jefe_ups` | Vista `ups.proyectos.historial`: Trazabilidad cronológica de transiciones y eventos del proyecto. |
 
@@ -419,6 +420,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/dashboard', [UpsDashboardController::class, 'index'])->name('dashboard');
         Route::get('/bandeja', [BandejaExpedientesController::class, 'index'])->name('bandeja.index');
         Route::post('/proyectos/{id}/admitir-fase', [BandejaExpedientesController::class, 'admitirFase'])->name('proyectos.admitir');
+        Route::post('/proyectos/{id}/retroceder-fase', [BandejaExpedientesController::class, 'retrocederFase'])->name('proyectos.retroceder');
         Route::post('/proyectos/{id}/finalizar', [BandejaExpedientesController::class, 'finalizar'])->name('proyectos.finalizar');
         Route::get('/proyectos/{id}/historial', [BandejaExpedientesController::class, 'historial'])->name('proyectos.historial');
 

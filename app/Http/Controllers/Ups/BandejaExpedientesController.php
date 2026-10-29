@@ -78,6 +78,37 @@ class BandejaExpedientesController extends Controller
         return back()->with('success', 'La fase fue admitida y quedó registrada en el historial del expediente.');
     }
 
+    public function retrocederFase(Request $request, string $id): RedirectResponse
+    {
+        $datos = $request->validate(['observaciones' => ['nullable', 'string', 'max:2000']]);
+
+        DB::transaction(function () use ($id, $datos): void {
+            $proyecto = Proyecto::query()->lockForUpdate()->findOrFail($id);
+            abort_unless($proyecto->estado_expediente === 'en_tramite', 409, 'El expediente ya no está en trámite.');
+            $posicion = array_search($proyecto->fase_actual, self::FASES, true);
+            abort_if($posicion === false || $posicion === 0, 409, 'No hay una fase anterior disponible.');
+
+            $faseActual = $proyecto->fase_actual;
+            $faseAnterior = self::FASES[$posicion - 1];
+
+            HistorialFaseProyecto::create([
+                'proyecto_id' => $proyecto->id_proyecto,
+                'fase' => $faseActual,
+                'evento' => 'fase_retrocedida',
+                'observaciones' => $datos['observaciones'] ?? "Fase retrocedida de {$faseActual} a {$faseAnterior}.",
+                'usuario_id' => auth()->id(),
+            ]);
+
+            $proyecto->update(['fase_actual' => $faseAnterior]);
+            LogAccion::create([
+                'accion' => "Fase {$faseActual} retrocedida a {$faseAnterior} para el proyecto #{$proyecto->id_proyecto}: {$proyecto->titulo}",
+                'usuario' => auth()->id(),
+            ]);
+        });
+
+        return back()->with('success', 'La fase fue retrocedida y quedó registrada en el historial del expediente.');
+    }
+
     public function guardarObservaciones(Request $request, string $id, string $fase): RedirectResponse
     {
         abort_unless(in_array($fase, self::FASES, true) && $fase !== 'finalizacion', 404);

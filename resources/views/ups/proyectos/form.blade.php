@@ -321,34 +321,38 @@
     .summary-card {
         background: #fff;
         border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 18px 22px;
+        border-radius: 12px;
+        padding: 20px 24px;
         margin-bottom: 16px;
     }
     .summary-card h3 {
         margin: 0 0 14px;
-        font-size: 14px;
+        font-size: clamp(18px, 1.05rem + .25vw, 21px);
         color: #1e293b;
         border-bottom: 1px solid #edf1f6;
-        padding-bottom: 8px;
+        padding-bottom: 10px;
     }
     .summary-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 12px 18px;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+        gap: 16px 20px;
     }
     .summary-item small {
         display: block;
         color: var(--muted);
-        font-size: 11px;
+        font-size: clamp(14px, .84rem + .1vw, 15px);
         text-transform: uppercase;
         font-weight: 600;
-        margin-bottom: 3px;
+        letter-spacing: .035em;
+        line-height: 1.4;
+        margin-bottom: 5px;
     }
     .summary-item span {
-        font-size: 13px;
+        font-size: clamp(16px, .95rem + .15vw, 18px);
         color: #1e293b;
         font-weight: 550;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
     }
 
     /* Alerta visual de validación de paso */
@@ -372,6 +376,9 @@
         }
         .wizard-step-divider {
             display: none;
+        }
+        .summary-card {
+            padding: 16px;
         }
     }
 </style>
@@ -623,7 +630,7 @@
                                 <small>Número Correlativo</small>
                                 <span id="resumen-numero">—</span>
                             </div>
-                            <div class="summary-item" style="grid-column: span 2">
+                            <div class="summary-item" style="grid-column: 1 / -1">
                                 <small>Título del Proyecto</small>
                                 <span id="resumen-titulo">—</span>
                             </div>

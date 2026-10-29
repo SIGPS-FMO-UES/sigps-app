@@ -5,21 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Perfil de Usuario — SIGPS UPS</title>
     <style>
-        body { font-family: system-ui, -apple-system, sans-serif; background-color: #f3f4f6; color: #1f2937; margin: 0; padding: 2rem 1rem; }
+        html { font-size: clamp(16px, calc(15px + 0.2vw), 18px); }
+        body { font-family: system-ui, -apple-system, sans-serif; background-color: #f3f4f6; color: #1f2937; margin: 0; padding: clamp(1rem, 4vw, 2rem) 1rem; line-height: 1.55; }
         .container { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); padding: 2rem; box-sizing: border-box; }
         .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e7eb; padding-bottom: 1rem; margin-bottom: 1.5rem; }
-        .header h1 { font-size: 1.25rem; margin: 0; color: #111827; }
+        .header h1 { font-size: clamp(1.5rem, 4vw, 1.9rem); margin: 0; color: #111827; }
         .form-group { margin-bottom: 1.25rem; }
-        label { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.35rem; }
-        input[type="text"], input[type="email"], input[type="password"] { width: 100%; padding: 0.65rem; border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; font-size: 0.95rem; }
-        .section-title { font-size: 1rem; font-weight: 600; margin: 1.5rem 0 0.75rem 0; color: #374151; border-top: 1px solid #f3f4f6; padding-top: 1rem; }
+        label { display: block; font-size: 1rem; font-weight: 500; margin-bottom: 0.35rem; }
+        input[type="text"], input[type="email"], input[type="password"] { width: 100%; min-height: 2.75rem; padding: 0.65rem; border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; font: inherit; }
+        .section-title { font-size: 1.125rem; font-weight: 600; margin: 1.5rem 0 0.75rem 0; color: #374151; border-top: 1px solid #f3f4f6; padding-top: 1rem; }
         .btn-primary { padding: 0.75rem 1.5rem; background-color: #1e40af; color: #ffffff; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; }
         .btn-primary:hover { background-color: #1d4ed8; }
-        .btn-danger { padding: 0.5rem 1rem; background-color: #dc2626; color: #ffffff; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.875rem; }
-        .alert-error { background-color: #fee2e2; border: 1px solid #f87171; color: #991b1b; padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem; font-size: 0.875rem; }
-        .alert-success { background-color: #dcfce7; border: 1px solid #86efac; color: #166534; padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem; font-size: 0.875rem; }
+        .btn-primary, .btn-danger { min-height: 2.75rem; font: inherit; font-weight: 600; }
+        .btn-danger { padding: 0.5rem 1rem; background-color: #dc2626; color: #ffffff; border: none; border-radius: 6px; cursor: pointer; }
+        .alert-error { background-color: #fee2e2; border: 1px solid #f87171; color: #991b1b; padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem; font-size: 0.95rem; }
+        .alert-success { background-color: #dcfce7; border: 1px solid #86efac; color: #166534; padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem; font-size: 0.95rem; }
         .user-roles { display: flex; gap: 0.5rem; margin-top: 0.25rem; }
-        .badge { background: #e0e7ff; color: #3730a3; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+        .badge { background: #e0e7ff; color: #3730a3; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem; font-weight: 600; }
+
+        @media (max-width: 480px) {
+            .container { padding: 1.25rem; }
+            .header { align-items: stretch; flex-direction: column; gap: 1rem; }
+            .header form, .header .btn-danger, .btn-primary { width: 100%; }
+            .user-roles { flex-wrap: wrap; }
+        }
     </style>
 </head>
 <body>

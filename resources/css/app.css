@@ -7,3 +7,11 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+html {
+    font-size: clamp(16px, calc(15px + 0.2vw), 18px);
+}
+
+body {
+    line-height: 1.55;
+}

@@ -794,7 +794,9 @@
             // Validar antes de avanzar si se hace click en las pestañas superiores
             if (step > currentStep) {
                 if (currentStep === 1 && !this.validarPaso1()) return;
-                if (currentStep === 2 && !this.validarPaso2()) return;
+                if (step === 3 && !this.validarPaso2()) {
+                    step = 2;
+                }
             }
 
             // Ocultar todos los paneles y remover estado activo

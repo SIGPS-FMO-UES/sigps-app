@@ -874,11 +874,5 @@
     "seen": 1795992898.6199703,
     "ast_hash": "8f0fb7606e784265ac554623183bc3e9",
     "semantic_hash": ""
-  },
-  "tests/Feature/Http/Controllers/Ups/BandejaExpedientesControllerTest.php": {
-    "mtime": 1795990698.0494184,
-    "seen": 1795992898.619989,
-    "ast_hash": "35ac747e4c33e1d690cf94a7be4c40d9",
-    "semantic_hash": ""
   }
 }

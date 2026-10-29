@@ -31,16 +31,19 @@ class UsuarioController extends Controller
             'estado' => ['nullable', 'in:activo,inactivo'],
             'rol' => ['nullable', 'in:auxiliar_ups,jefe_ups'],
         ]);
+        $estado = $filtros['estado'] ?? 'activo';
+        $filtros['estado'] = $estado;
+        $likeOperator = DB::connection()->getDriverName() === 'pgsql' ? 'ilike' : 'like';
 
         $usuarios = User::query()->with('roles')
-            ->when($filtros['search'] ?? null, fn ($query, $search) => $query->where(fn ($subquery) => $subquery->where('nombre_completo', 'ilike', "%{$search}%")
-                ->orWhere('nombre_usuario', 'ilike', "%{$search}%")
-                ->orWhere('email', 'ilike', "%{$search}%")))
-            ->when(isset($filtros['estado']), fn ($query) => $query->where('activo', $filtros['estado'] === 'activo'))
+            ->where('activo', $estado === 'activo')
+            ->when($filtros['search'] ?? null, fn ($query, $search) => $query->where(fn ($subquery) => $subquery->where('nombre_completo', $likeOperator, "%{$search}%")
+                ->orWhere('nombre_usuario', $likeOperator, "%{$search}%")
+                ->orWhere('email', $likeOperator, "%{$search}%")))
             ->when($filtros['rol'] ?? null, fn ($query, $rol) => $query->role($rol))
-            ->orderBy('nombre_completo')->paginate(100)->withQueryString();
+            ->orderBy('nombre_completo')->paginate(20)->withQueryString();
 
-        return view('admin.usuarios.index', compact('usuarios', 'filtros'));
+        return view('admin.usuarios.index', compact('usuarios', 'estado', 'filtros'));
     }
 
     public function store(Request $request): RedirectResponse

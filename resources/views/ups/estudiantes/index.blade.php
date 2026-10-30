@@ -11,21 +11,27 @@
 
 @section('content')
 <style>
+    :root {
+        --student-font-sm: clamp(14px, .84rem + .15vw, 16px);
+        --student-font-base: clamp(15px, .9rem + .2vw, 17px);
+        --student-font-lg: clamp(17px, 1rem + .35vw, 20px);
+    }
+
     /* =========================================================
        TARJETAS DE TRIAJE / FILTROS VISUALES POR ESTADO
        ========================================================= */
     .triaje-chips-container {
         display: flex;
         flex-wrap: wrap;
-        gap: 6px;
+        gap: 8px;
         margin-bottom: 12px;
     }
     .triaje-chip {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 7px;
-        padding: 8px 12px;
+        gap: 8px;
+        padding: 10px 14px;
         background: #ffffff;
         border: 1px solid var(--border);
         border-radius: 999px;
@@ -53,12 +59,12 @@
         gap: 0;
     }
     .triaje-chip-count {
-        font-size: 12px;
+        font-size: var(--student-font-base);
         font-weight: 700;
         line-height: 1;
         color: #1e293b;
     }
-    .triaje-chip-label { font-size: 12px; font-weight: 600; }
+    .triaje-chip-label { font-size: var(--student-font-sm); font-weight: 600; }
     .triaje-chip.active { background: #1e293b; color: #fff; }
     .triaje-chip.active .triaje-chip-count { color: #fff !important; }
     .triaje-chip:focus-visible, .carrera-pill:focus-visible,
@@ -86,12 +92,12 @@
     .carrera-pill {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        padding: 6px 12px;
+        gap: 7px;
+        padding: 8px 14px;
         background: #ffffff;
         border: 1px solid var(--border);
         border-radius: 20px;
-        font-size: 11.5px;
+        font-size: var(--student-font-sm);
         font-weight: 600;
         color: #475569;
         text-decoration: none;
@@ -155,12 +161,12 @@
     }
     .search-input {
         width: 100%;
-        height: 42px;
+        height: 48px;
         padding-left: 38px;
         padding-right: 68px;
         border: 1px solid #d0d7e2;
         border-radius: 8px;
-        font-size: 13px;
+        font-size: var(--student-font-base);
         color: #1e293b;
         background: #ffffff;
         transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -184,7 +190,7 @@
         border-radius: 50%;
         cursor: pointer;
         padding: 0;
-        font-size: 12px;
+        font-size: var(--student-font-sm);
         line-height: 1;
     }
     .search-clear-btn:hover {
@@ -197,7 +203,7 @@
         padding: 2px 6px;
         border: 1px solid #e2e8f0;
         border-radius: 4px;
-        font-size: 10px;
+        font-size: var(--student-font-sm);
         font-weight: 700;
         color: #94a3b8;
         background: #f8fafc;
@@ -209,18 +215,18 @@
         gap: 8px;
     }
     .order-select-container label {
-        font-size: 12px;
+        font-size: var(--student-font-sm);
         font-weight: 650;
         color: #475569;
         white-space: nowrap;
     }
     .order-select {
-        height: 42px;
-        min-width: 160px;
+        height: 48px;
+        min-width: 180px;
         border: 1px solid #d0d7e2;
         border-radius: 8px;
         padding: 0 10px;
-        font-size: 12px;
+        font-size: var(--student-font-sm);
         background: #ffffff;
         color: #1e293b;
     }
@@ -235,7 +241,7 @@
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        font-size: 12px;
+        font-size: var(--student-font-sm);
         font-weight: 650;
         color: #475569;
         cursor: pointer;
@@ -251,12 +257,12 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 18px;
-        height: 18px;
+        width: 22px;
+        height: 22px;
         border-radius: 50%;
         background: var(--red);
         color: #ffffff;
-        font-size: 10px;
+        font-size: var(--student-font-sm);
         font-weight: 700;
     }
     .advanced-grid {
@@ -270,7 +276,7 @@
         border: 1px solid #e2e8f0;
     }
     .advanced-grid .field label {
-        font-size: 11px;
+        font-size: var(--student-font-sm);
         font-weight: 700;
         color: #475569;
         text-transform: uppercase;
@@ -278,8 +284,8 @@
     }
     .advanced-grid .field select,
     .advanced-grid .field input {
-        height: 38px;
-        font-size: 12px;
+        min-height: 44px;
+        font-size: var(--student-font-sm);
     }
 
     /* =========================================================
@@ -295,7 +301,7 @@
         border: 1px solid #e2e8f0;
         border-radius: 8px;
         margin-bottom: 16px;
-        font-size: 12px;
+        font-size: var(--student-font-sm);
     }
     .active-tags-label {
         font-weight: 700;
@@ -311,7 +317,7 @@
         border: 1px solid #cbd5e1;
         border-radius: 6px;
         color: #1e293b;
-        font-size: 11.5px;
+        font-size: var(--student-font-sm);
         font-weight: 600;
     }
     .filter-tag-remove {
@@ -331,7 +337,7 @@
         margin-left: auto;
         color: #b91c1c;
         font-weight: 650;
-        font-size: 11.5px;
+        font-size: var(--student-font-sm);
         text-decoration: none;
         display: inline-flex;
         align-items: center;
@@ -348,14 +354,14 @@
        TABLA DE ESTUDIANTES Y DETALLES VISUALES
        ========================================================= */
     .student-avatar {
-        width: 36px;
-        height: 36px;
+        width: 42px;
+        height: 42px;
         border-radius: 50%;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         font-weight: 700;
-        font-size: 12px;
+        font-size: var(--student-font-sm);
         color: #ffffff;
         background: linear-gradient(135deg, #18283a 0%, #26394e 100%);
         flex-shrink: 0;
@@ -374,7 +380,7 @@
     .student-link {
         color: #1e293b;
         font-weight: 700;
-        font-size: 13px;
+        font-size: var(--student-font-base);
         text-decoration: none;
     }
     .student-link:hover {
@@ -382,7 +388,7 @@
         text-decoration: underline;
     }
     .student-date {
-        font-size: 11px;
+        font-size: var(--student-font-sm);
         color: #64748b;
     }
     .carnet-badge-wrap {
@@ -392,7 +398,7 @@
     }
     .carnet-badge {
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        font-size: 12px;
+        font-size: var(--student-font-sm);
         font-weight: 700;
         padding: 3px 8px;
         background: #f1f5f9;
@@ -425,13 +431,13 @@
         border: 1px solid #dbeafe;
         color: #1e40af;
         border-radius: 6px;
-        font-size: 11px;
+        font-size: var(--student-font-sm);
         font-weight: 600;
         margin: 2px 0;
     }
     .career-dept {
         display: block;
-        font-size: 10.5px;
+        font-size: var(--student-font-sm);
         color: #64748b;
         margin-top: 1px;
     }
@@ -441,7 +447,7 @@
         gap: 6px;
         padding: 4px 10px;
         border-radius: 999px;
-        font-size: 11px;
+        font-size: var(--student-font-sm);
         font-weight: 650;
     }
     .project-pill-active {
@@ -470,7 +476,7 @@
     .dot-indigo { background: #6366f1; }
 
     .project-titles-preview {
-        font-size: 11px;
+        font-size: var(--student-font-sm);
         color: #64748b;
         max-width: 250px;
         overflow: hidden;
@@ -478,9 +484,9 @@
         white-space: nowrap;
         margin-top: 3px;
     }
-    .carnet-inline { display: flex; align-items: center; gap: 5px; margin-top: 2px; color: #64748b; font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .carnet-inline { display: flex; align-items: center; gap: 5px; margin-top: 2px; color: #64748b; font: var(--student-font-sm) ui-monospace, SFMono-Regular, Menlo, monospace; }
     .carnet-inline .copy-carnet-btn { padding: 2px; }
-    .row-more { margin-top: 4px; font-size: 11px; color: #64748b; }
+    .row-more { margin-top: 4px; font-size: var(--student-font-sm); color: #64748b; }
     .row-more summary { cursor: pointer; width: fit-content; }
     .row-more-content { padding: 5px 0 0 8px; line-height: 1.5; color: #475569; overflow-wrap: anywhere; }
     .row-more-content > div + div { margin-top: 4px; }
@@ -489,7 +495,7 @@
     #tabla-estudiantes th, #tabla-estudiantes td { overflow-wrap: anywhere; }
     #tabla-estudiantes td { vertical-align: middle; }
     #tabla-estudiantes .student-name-block { gap: 9px; }
-    #tabla-estudiantes .student-link { font-size: 12.5px; }
+    #tabla-estudiantes .student-link { font-size: var(--student-font-base) !important; }
 
     /* ACCIONES DE TABLA */
     .actions-group {
@@ -501,8 +507,9 @@
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        padding: 5px 10px;
-        font-size: 11.5px;
+        min-height: 40px;
+        padding: 7px 11px;
+        font-size: var(--student-font-sm);
         font-weight: 600;
         border-radius: 6px;
         text-decoration: none !important;
@@ -520,7 +527,9 @@
         color: #ffffff;
     }
     .btn-table-icon {
-        padding: 5px 7px;
+        min-width: 40px;
+        min-height: 40px;
+        padding: 7px;
         color: #64748b;
         background: #f8fafc;
         border-color: #e2e8f0;
@@ -533,7 +542,7 @@
 
     /* ESTADO VACÍO AMIGABLE */
     .empty-state-box {
-        padding: 48px 24px;
+        padding: clamp(32px, 4vw, 48px) 24px;
         text-align: center;
         display: flex;
         flex-direction: column;
@@ -552,13 +561,13 @@
         color: #64748b;
     }
     .empty-state-title {
-        font-size: 15px;
+        font-size: var(--student-font-lg);
         font-weight: 700;
         color: #1e293b;
         margin: 0;
     }
     .empty-state-desc {
-        font-size: 12.5px;
+        font-size: var(--student-font-base);
         color: #64748b;
         max-width: 440px;
         margin: 0;
@@ -574,7 +583,7 @@
         color: #ffffff;
         padding: 10px 16px;
         border-radius: 8px;
-        font-size: 12px;
+        font-size: var(--student-font-sm);
         font-weight: 600;
         box-shadow: 0 4px 14px rgba(0,0,0,0.2);
         z-index: 9999;
@@ -597,12 +606,12 @@
         gap: 12px;
         padding: 12px 16px;
         color: #64748b;
-        font-size: 12px;
+        font-size: var(--student-font-sm);
     }
     .student-pagination-nav { display: flex; align-items: center; gap: 6px; }
     .student-pagination-link, .student-pagination-current {
         display: inline-flex; align-items: center; justify-content: center;
-        min-width: 34px; min-height: 34px; padding: 0 10px;
+        min-width: 40px; min-height: 40px; padding: 0 12px;
         border: 1px solid #d8dee8; border-radius: 7px;
         color: #334155; background: #fff; text-decoration: none;
     }
@@ -614,11 +623,11 @@
         .omnibar-primary-row > .btn { flex: 1; justify-content: center; }
         #tabla-estudiantes thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
         #tabla-estudiantes, #tabla-estudiantes tbody { display: block; }
-        #tabla-estudiantes tbody tr.estudiante-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 12px; padding: 12px 14px; border-bottom: 1px solid #e7ebf0; }
+        #tabla-estudiantes tbody tr.estudiante-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 14px; padding: 14px 16px; border-bottom: 1px solid #e7ebf0; }
         #tabla-estudiantes tbody tr.estudiante-row > td { display: block; min-width: 0; padding: 2px 0; border: 0; }
         #tabla-estudiantes tbody tr.estudiante-row > td:first-child { grid-column: 1 / -1; }
         #tabla-estudiantes tbody tr.estudiante-row > td:nth-child(2)::before,
-        #tabla-estudiantes tbody tr.estudiante-row > td:nth-child(3)::before { display: block; margin-bottom: 4px; color: #718096; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+        #tabla-estudiantes tbody tr.estudiante-row > td:nth-child(3)::before { display: block; margin-bottom: 4px; color: #718096; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
         #tabla-estudiantes tbody tr.estudiante-row > td:nth-child(2)::before { content: 'Carrera'; }
         #tabla-estudiantes tbody tr.estudiante-row > td:nth-child(3)::before { content: 'Servicio social'; }
         #tabla-estudiantes tbody tr.estudiante-row > td:nth-child(4) { grid-column: 1 / -1; text-align: left !important; padding-top: 6px; border-top: 1px solid #eef1f4; }
@@ -626,11 +635,9 @@
         .student-pagination { align-items: flex-start; flex-direction: column; }
     }
     @media (max-width: 420px) {
-        .triaje-chips-container { gap: 5px; }
-        .triaje-chip { padding: 7px 9px; }
-        .triaje-chip-label { font-size: 11px; }
-        .triaje-chip-count { font-size: 11px; }
-        .omnibar-body { padding: 10px; }
+        .triaje-chips-container { gap: 6px; }
+        .triaje-chip { padding: 8px 10px; }
+        .omnibar-body { padding: 12px; }
         .order-select-container { flex-wrap: wrap; }
     }
 </style>
@@ -708,7 +715,7 @@
                 </div>
 
                 <!-- Botón Buscar -->
-                <button type="submit" class="btn btn-primary" style="height: 42px;">
+                <button type="submit" class="btn btn-primary" style="height: 48px;">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                     <span>Buscar</span>
                 </button>
@@ -861,7 +868,7 @@
     <div class="card-head">
         <div>
             <h2>Directorio de estudiantes</h2>
-            <p class="muted" style="margin: 3px 0 0; font-size: 12px;">{{ number_format($estudiantes->total()) }} {{ $estudiantes->total() === 1 ? 'resultado' : 'resultados' }}</p>
+            <p class="muted" style="margin: 3px 0 0; font-size: var(--student-font-sm);">{{ number_format($estudiantes->total()) }} {{ $estudiantes->total() === 1 ? 'resultado' : 'resultados' }}</p>
         </div>
     </div>
 
@@ -920,7 +927,7 @@
                                 <span class="career-dept">{{ $carreraPrincipal->departamentoRel->nombre }}</span>
                             @endif
                         @else
-                            <span class="muted" style="font-size: 11px;">Sin carrera registrada</span>
+                            <span class="muted" style="font-size: var(--student-font-sm);">Sin carrera registrada</span>
                         @endif
                     </td>
 

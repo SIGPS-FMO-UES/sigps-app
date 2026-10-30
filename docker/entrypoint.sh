@@ -37,7 +37,7 @@ php artisan storage:link --force || echo "⚠️  No se pudo crear el enlace de 
 
 # Ejecutar migraciones automáticamente
 echo "🗄️  Ejecutando migraciones..."
-php artisan migrate --force || echo "⚠️  No se pudieron ejecutar las migraciones"
+php artisan migrate --force
 
 echo "✅ Aplicación lista!"
 

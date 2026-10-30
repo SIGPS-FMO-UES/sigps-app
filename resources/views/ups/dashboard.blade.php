@@ -33,76 +33,23 @@
             --workbench-px: clamp(14px, 1.8vw, 24px);
 
             /* Escala tipográfica fluida: clamp(mínimo-laptop, preferido-vw, máximo-24pulgadas) */
-            --font-2xs: clamp(10px, 0.65rem + 0.12vw, 11.5px);
-            --font-xs: clamp(11px, 0.72rem + 0.16vw, 12.5px);
-            --font-sm: clamp(12px, 0.78rem + 0.22vw, 13.5px);
-            --font-base: clamp(13px, 0.84rem + 0.28vw, 15px);
-            --font-md: clamp(14px, 0.92rem + 0.35vw, 16.5px);
-            --font-lg: clamp(16px, 1.05rem + 0.5vw, 19px);
-            --font-xl: clamp(19px, 1.25rem + 0.7vw, 25px);
-            --font-2xl: clamp(22px, 1.45rem + 1vw, 32px);
-            --font-stat: clamp(26px, 1.7rem + 1.2vw, 40px);
+            --font-2xs: clamp(12px, 0.78rem + 0.12vw, 14px);
+            --font-xs: clamp(13px, 0.84rem + 0.16vw, 15px);
+            --font-sm: clamp(14px, 0.9rem + 0.22vw, 16px);
+            --font-base: clamp(16px, 1rem + 0.28vw, 18px);
+            --font-md: clamp(18px, 1.08rem + 0.35vw, 21px);
+            --font-lg: clamp(20px, 1.2rem + 0.5vw, 24px);
+            --font-xl: clamp(24px, 1.45rem + 0.7vw, 32px);
+            --font-2xl: clamp(28px, 1.7rem + 1vw, 40px);
+            --font-stat: clamp(34px, 1.9rem + 1.2vw, 48px);
         }
-        html.sidebar-collapsed { --sidebar-width: 68px; }
         * { box-sizing: border-box; }
         body { min-width: 320px; min-height: 100vh; margin: 0; color: var(--ink); background: var(--canvas); font-size: var(--font-base); line-height: 1.5; }
         a { color: inherit; }
         button, input { font: inherit; }
         button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--wine); outline-offset: 3px; }
         .app-shell { min-height: 100vh; }
-
-        .sidebar { position: fixed; z-index: 10; inset: 0 auto 0 0; display: flex; width: var(--sidebar-width); flex-direction: column; padding: clamp(14px, 2vh, 20px) 12px; color: var(--ink); background: #fff; border-right: 1px solid var(--line); transition: width .2s ease, padding .2s ease, background-color .2s ease; }
-        .sidebar-header { display: flex; width: 100%; align-items: center; }
-        .brand-link { display: flex; min-width: 0; min-height: 48px; flex: 1; align-items: center; gap: 10px; padding: 0 4px; color: #fff; text-decoration: none; }
-        .brand-link img { display: block; width: clamp(36px, 3.2vw, 42px); height: clamp(36px, 3.2vw, 42px); object-fit: contain; background: #fff; }
-        .brand-copy { color: var(--ink); font-size: var(--font-xs); font-weight: 700; letter-spacing: .05em; line-height: 1.35; }
-        .sidebar-toggle { position: absolute; z-index: 12; top: 25px; right: -28px; display: grid; width: 28px; height: 32px; flex: 0 0 28px; place-items: center; border: 1px solid var(--line); border-radius: 0 7px 7px 0; color: var(--sidebar-active); background: #fff; box-shadow: 2px 2px 6px #1725361a; cursor: pointer; transition: color .2s ease, background-color .2s ease, border-color .2s ease; }
-        .sidebar-toggle:hover { color: #fff; background: var(--sidebar-active); border-color: var(--sidebar-active); }
-        .sidebar-toggle svg { width: 16px; height: 16px; transition: transform .2s ease; }
-        .side-nav { display: flex; width: 100%; min-height: 0; flex-direction: column; gap: 6px; margin-top: clamp(14px, 2vh, 22px); overflow-y: auto; scrollbar-width: thin; }
-        .nav-item { display: flex; width: 100%; min-height: clamp(38px, 4vh, 44px); align-items: center; gap: 14px; padding: 0 10px; border: 0; border-radius: 7px; color: #5a6677; background: transparent; text-align: left; text-decoration: none; }
-        .nav-item svg { width: clamp(18px, 1.4vw, 20px); height: clamp(18px, 1.4vw, 20px); flex: 0 0 auto; }
-        .nav-item span { font-size: var(--font-sm); font-weight: 500; }
-        .nav-item:hover, .nav-item.active { color: #fff; background: var(--sidebar-active); }
-        .nav-item:hover svg, .nav-item.active svg { color: #fff; }
-        .nav-item[aria-disabled="true"] { cursor: not-allowed; opacity: .75; }
-        .nav-group { width: 100%; flex: 0 0 auto; }
-        .nav-group-toggle { display: flex; min-height: clamp(38px, 4vh, 44px); align-items: center; gap: 14px; padding: 0 10px; border-radius: 7px; color: #5a6677; cursor: pointer; list-style: none; }
-        .nav-group-toggle::-webkit-details-marker { display: none; }
-        .nav-group-toggle::after { width: 7px; height: 7px; margin-left: auto; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; content: ""; transform: rotate(45deg) translateY(-2px); }
-        .nav-group[open] > .nav-group-toggle::after { transform: rotate(225deg) translate(-1px, -1px); }
-        .nav-group-toggle:hover, .nav-group-toggle.active, .nav-group[open] > .nav-group-toggle { color: #fff; background: var(--sidebar-active); }
-        .nav-group-toggle svg { width: clamp(18px, 1.4vw, 20px); height: clamp(18px, 1.4vw, 20px); flex: 0 0 auto; }
-        .nav-group-toggle span { font-size: var(--font-sm); font-weight: 500; }
-        .nav-subnav { display: grid; gap: 3px; margin: 3px 0 4px 19px; padding-left: 9px; border-left: 1px solid var(--line); }
-        .nav-child { display: flex; min-height: clamp(30px, 3.2vh, 34px); align-items: center; padding: 0 9px; border-radius: 7px; color: #5a6677; font-size: var(--font-xs); text-decoration: none; }
-        .nav-child:hover, .nav-child.active { color: #fff; background: var(--sidebar-active); }
-        .sidebar-spacer { flex: 1; }
-        .user-avatar { display: flex; width: 100%; min-height: clamp(40px, 4.4vh, 46px); align-items: center; gap: 10px; margin: 0 0 6px; padding: 0 9px; border-top: 1px solid var(--line); color: var(--ink); font-size: var(--font-xs); font-weight: 600; }
-        .user-avatar::before { display: grid; width: clamp(26px, 2.5vw, 30px); height: clamp(26px, 2.5vw, 30px); flex: 0 0 auto; place-items: center; border-radius: 50%; color: var(--navy); background: #dce3eb; content: attr(data-initials); font-size: var(--font-2xs); }
-        .user-name { min-width: 0; overflow: hidden; color: var(--ink); font-size: var(--font-xs); line-height: 1.4; text-overflow: ellipsis; }
-        .sidebar-logout { margin-left: auto; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; color: var(--sidebar-active); background: #fff; font-size: var(--font-2xs); font-weight: 600; cursor: pointer; }
-        .sidebar-logout:hover { border-color: var(--sidebar-active); color: #fff; background: var(--sidebar-active); }
-        html.sidebar-collapsed .sidebar { padding-right: 8px; padding-left: 8px; border-right-color: #e4e7ec; background: #fff; }
-        html.sidebar-collapsed .brand-link { justify-content: center; padding: 0; }
-        html.sidebar-collapsed .brand-link img { width: 36px; height: 36px; background: #fff; }
-        html.sidebar-collapsed .brand-copy,
-        html.sidebar-collapsed .nav-item span,
-        html.sidebar-collapsed .nav-group-toggle span,
-        html.sidebar-collapsed .user-name { display: none; }
-        html.sidebar-collapsed .sidebar-toggle { color: var(--sidebar-active); border-color: #e4e7ec; background: #fff; }
-        html.sidebar-collapsed .sidebar-toggle:hover { background: #fbecef; }
-        html.sidebar-collapsed .sidebar-toggle svg { transform: rotate(180deg); }
-        html.sidebar-collapsed .side-nav { align-items: center; }
-        html.sidebar-collapsed .nav-item { justify-content: center; padding: 0; color: #7d8795; }
-        html.sidebar-collapsed .nav-item:hover, html.sidebar-collapsed .nav-item.active { color: #fff; background: var(--sidebar-active); }
-        html.sidebar-collapsed .nav-item:hover svg, html.sidebar-collapsed .nav-item.active svg { color: #fff; }
-        html.sidebar-collapsed .nav-group { width: 100%; }
-        html.sidebar-collapsed .nav-group-toggle { justify-content: center; padding: 0; color: #7d8795; }
-        html.sidebar-collapsed .nav-group-toggle::after, html.sidebar-collapsed .nav-subnav { display: none; }
-        html.sidebar-collapsed .nav-group-toggle.active { color: #fff; background: var(--sidebar-active); }
-        html.sidebar-collapsed .user-avatar { justify-content: center; padding: 0; border-color: #e4e7ec; }
-        html.sidebar-collapsed .sidebar-logout { display: none; }
+        @include('layouts.partials.sidebar-styles')
 
         .workspace { width: calc(100% - var(--sidebar-width)); min-height: 100vh; margin-left: var(--sidebar-width); transition: width .18s ease, margin-left .18s ease; }
         .topbar { display: flex; min-height: var(--topbar-height); align-items: center; justify-content: space-between; gap: 16px; padding: 8px clamp(16px, 2.5vw, 36px); border-bottom: 1px solid var(--line); background: #fff; }
@@ -242,15 +189,15 @@
         /* Pantallas grandes de escritorio / Monitores de 24 pulgadas o superiores (>= 1600px) */
         @media (min-width: 1600px) {
             :root {
-                --font-2xs: 11px;
-                --font-xs: 12.5px;
-                --font-sm: 13.5px;
-                --font-base: 15px;
-                --font-md: 16.5px;
-                --font-lg: 20px;
-                --font-xl: 26px;
-                --font-2xl: 32px;
-                --font-stat: 40px;
+                --font-2xs: 14px;
+                --font-xs: 15px;
+                --font-sm: 16px;
+                --font-base: 18px;
+                --font-md: 21px;
+                --font-lg: 24px;
+                --font-xl: 32px;
+                --font-2xl: 40px;
+                --font-stat: 48px;
                 --side-column-width: 330px;
             }
             .records-table td { padding: 12px 16px; }
@@ -278,10 +225,10 @@
             .workbench { padding: 9px 13px 0; }
             .page-intro { gap: 10px; }
             .page-intro h2 { font-size: clamp(18px, 1.8vw, 22px); }
-            .page-date { margin-top: 3px; font-size: 11px; }
-            .primary-action { min-height: 34px; padding: 0 12px; font-size: 11.5px; }
+            .page-date { margin-top: 3px; font-size: 14px; }
+            .primary-action { min-height: 42px; padding: 0 12px; font-size: 14px; }
             .shortcut-row { margin-top: 8px; padding: 6px 0 7px; gap: 6px; }
-            .shortcut-link { min-height: 31px; padding: 0 9px; font-size: 11px; }
+            .shortcut-link { min-height: 40px; padding: 0 9px; font-size: 14px; }
             .summary-card { min-height: 58px; padding: 7px 11px; }
             .summary-value { font-size: 24px; }
             .dashboard-layout { gap: 11px; }
@@ -326,7 +273,7 @@
             .page-intro h2 { font-size: 20px; }
             .primary-action { width: 100%; min-height: 38px; }
             .shortcut-row { flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 8px; }
-            .shortcut-link { min-height: 36px; padding: 0 10px; font-size: 11px; }
+            .shortcut-link { min-height: 42px; padding: 0 10px; font-size: 14px; }
             .summary-grid { grid-template-columns: 1fr; gap: 0; }
             .summary-card + .summary-card { border-top: 1px solid var(--line); border-left: 0; }
             .summary-card { min-height: 58px; grid-template-columns: 1fr auto; padding: 8px 12px; }
@@ -344,62 +291,7 @@
 </head>
 <body>
     <div class="app-shell">
-        <aside class="sidebar" aria-label="Navegación principal">
-            <div class="sidebar-header">
-                <a class="brand-link" href="{{ route('ups.dashboard', [], false) }}" aria-label="Inicio UPS">
-                    <img src="/images/auth/logo-fmo.jpeg" alt="FMO-UES">
-                    <span class="brand-copy">UNIVERSIDAD DE EL SALVADOR<br>FACULTAD MULTIDISCIPLINARIA ORIENTAL</span>
-                </a>
-                <button class="sidebar-toggle" type="button" aria-controls="sidebar-nav" aria-expanded="true" aria-label="Contraer menú" title="Contraer menú">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 18-6-6 6-6"></path></svg>
-                </button>
-            </div>
-            <nav class="side-nav" id="sidebar-nav" aria-label="Módulos UPS">
-                <a class="nav-item {{ request()->routeIs('ups.dashboard') ? 'active' : '' }}" href="{{ route('ups.dashboard', [], false) }}" @if(request()->routeIs('ups.dashboard')) aria-current="page" @endif aria-label="Dashboard">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"></rect><rect x="13" y="3" width="8" height="5" rx="1.5"></rect><rect x="13" y="10" width="8" height="11" rx="1.5"></rect><rect x="3" y="13" width="8" height="8" rx="1.5"></rect></svg><span>Dashboard</span>
-                </a>
-                <a class="nav-item {{ request()->routeIs('ups.estudiantes.*') ? 'active' : '' }}" href="{{ route('ups.estudiantes.index', [], false) }}" aria-label="Estudiantes" title="Estudiantes">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg><span>Estudiantes</span>
-                </a>
-                <details class="nav-group" @if(request()->routeIs('ups.proyectos.*', 'ups.prorrogas.*', 'ups.plazos.*')) open @endif>
-                    <summary class="nav-group-toggle {{ request()->routeIs('ups.proyectos.*', 'ups.prorrogas.*', 'ups.plazos.*') ? 'active' : '' }}" aria-label="Proyectos y seguimiento" title="Proyectos y seguimiento">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 8 9 5 9-5M3 8v9l9 5 9-5V8M12 13v9"></path></svg><span>Proyectos</span>
-                    </summary>
-                    <div class="nav-subnav">
-                        <a class="nav-child {{ request()->routeIs('ups.proyectos.*') ? 'active' : '' }}" href="{{ route('ups.proyectos.index', [], false) }}">Proyectos</a>
-                        <a class="nav-child {{ request()->routeIs('ups.prorrogas.*') ? 'active' : '' }}" href="{{ route('ups.prorrogas.index', [], false) }}">Prórrogas</a>
-                        <a class="nav-child {{ request()->routeIs('ups.plazos.*') ? 'active' : '' }}" href="{{ route('ups.plazos.index', [], false) }}">Plazos</a>
-                    </div>
-                </details>
-                <a class="nav-item {{ request()->routeIs('ups.memorias.*') ? 'active' : '' }}" href="{{ route('ups.memorias.index', [], false) }}" aria-label="Memorias" title="Memorias">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l5 5v13H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path><path d="M14 3v6h6M8 13h8M8 17h8"></path></svg><span>Memorias</span>
-                </a>
-                @canany(['estadisticas.consultar', 'estadisticas.exportar'])
-                    <a class="nav-item {{ request()->routeIs('ups.estadisticas.*') ? 'active' : '' }}" href="{{ route('ups.estadisticas.index', [], false) }}" aria-label="Estadísticas" title="Estadísticas">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m8 10V4m8 16v-7M2 20h20"></path></svg><span>Estadísticas</span>
-                    </a>
-                @endcanany
-                @if(auth()->user()->hasRole('jefe_ups'))
-                    <details class="nav-group" @if(request()->routeIs('admin.*')) open @endif>
-                        <summary class="nav-group-toggle {{ request()->routeIs('admin.*') ? 'active' : '' }}" aria-label="Administración" title="Administración">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3"></circle><path d="M5 20a7 7 0 0 1 14 0M19 8h3M20.5 6.5v3"></path></svg><span>Administración</span>
-                        </summary>
-                        <div class="nav-subnav">
-                            <a class="nav-child {{ request()->routeIs('admin.usuarios.*') ? 'active' : '' }}" href="{{ route('admin.usuarios.index', [], false) }}">Usuarios</a>
-                            <a class="nav-child {{ request()->routeIs('admin.auditoria.*') ? 'active' : '' }}" href="{{ route('admin.auditoria.index', [], false) }}">Auditoría administrativa</a>
-                            <a class="nav-child {{ request()->routeIs('admin.areas.*') ? 'active' : '' }}" href="{{ route('admin.areas.index', [], false) }}">Áreas de conocimiento</a>
-                            <a class="nav-child {{ request()->routeIs('admin.catalogos.*', 'admin.carreras.*', 'admin.departamentos.*') ? 'active' : '' }}" href="{{ route('admin.catalogos.index', [], false) }}">Carreras y departamentos</a>
-                            <a class="nav-child {{ request()->routeIs('admin.plantillas.*') ? 'active' : '' }}" href="{{ route('admin.plantillas.index', [], false) }}">Plantillas oficiales</a>
-                        </div>
-                    </details>
-                @endif
-            </nav>
-            <div class="sidebar-spacer"></div>
-            <div class="user-avatar" data-initials="{{ collect(explode(' ', $nombreUsuario))->filter()->take(2)->map(fn ($parte) => mb_substr($parte, 0, 1))->implode('') }}" aria-label="Usuario: {{ $nombreUsuario }}">
-                <span class="user-name">{{ $nombreUsuario }} · {{ $rolUsuario }}</span>
-                <form method="POST" action="{{ route('logout', [], false) }}">@csrf<button class="sidebar-logout" type="submit">Cerrar sesión</button></form>
-            </div>
-        </aside>
+        @include('layouts.partials.sidebar')
 
         <main class="workspace">
             <header class="topbar">
@@ -631,24 +523,49 @@
             try {
                 const savedPreference = localStorage.getItem(preferenceKey) ?? localStorage.getItem(legacyKey);
                 const prefersCollapsedByDefault = window.matchMedia('(max-width: 1180px)').matches;
-                if (savedPreference === 'true' || (savedPreference === null && prefersCollapsedByDefault)) {
+                if (savedPreference === 'true' || window.matchMedia('(max-width: 650px)').matches || (savedPreference === null && prefersCollapsedByDefault)) {
                     root.classList.add('sidebar-collapsed');
                 }
             } catch (error) {
                 // El menú sigue funcionando si el navegador no permite usar almacenamiento local.
             }
 
+            const navGroups = [...document.querySelectorAll('.nav-group')];
+
             const updateToggle = () => {
-                const collapsed = root.classList.contains('sidebar-collapsed');
+                const collapsed = root.classList.contains('sidebar-collapsed') && !root.classList.contains('sidebar-group-expanded');
                 sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
                 sidebarToggle.setAttribute('aria-label', collapsed ? 'Expandir menú' : 'Contraer menú');
                 sidebarToggle.setAttribute('title', collapsed ? 'Expandir menú' : 'Contraer menú');
             };
 
-            updateToggle();
-            sidebarToggle.addEventListener('click', () => {
-                root.classList.toggle('sidebar-collapsed');
+            const updateExpandedGroup = () => {
+                root.classList.toggle('sidebar-group-expanded', navGroups.some(group => group.open));
                 updateToggle();
+            };
+
+            navGroups.forEach(group => group.addEventListener('toggle', updateExpandedGroup));
+            updateExpandedGroup();
+
+            sidebarToggle.addEventListener('click', () => {
+                const isExpanded = !root.classList.contains('sidebar-collapsed') || root.classList.contains('sidebar-group-expanded');
+
+                if (isExpanded) {
+                    root.classList.add('sidebar-collapsed');
+                    navGroups.forEach(group => {
+                        group.open = false;
+                    });
+                    root.classList.remove('sidebar-group-expanded');
+                } else if (window.matchMedia('(max-width: 650px)').matches) {
+                    root.classList.add('sidebar-collapsed');
+                    navGroups.forEach(group => {
+                        group.open = true;
+                    });
+                } else {
+                    root.classList.remove('sidebar-collapsed');
+                }
+
+                updateExpandedGroup();
                 try {
                     const state = String(root.classList.contains('sidebar-collapsed'));
                     localStorage.setItem(preferenceKey, state);

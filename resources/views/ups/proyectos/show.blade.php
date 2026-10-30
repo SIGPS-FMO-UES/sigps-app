@@ -5,75 +5,163 @@
 @section('subtitle', 'Ficha administrativa, participantes y situación documental.')
 
 @section('page-actions')
-    <a class="btn" href="{{ route('ups.proyectos.index') }}" title="Volver al listado general de proyectos">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-        <span>Volver a proyectos</span>
-    </a>
-
-    <a class="btn" href="{{ route('ups.proyectos.documentos', $proyecto->id_proyecto) }}" title="Ver repositorio completo de documentos y archivos adjuntos">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-        <span>Todos los documentos ({{ $proyecto->documentos->count() }})</span>
-    </a>
-
-    <a class="btn" href="{{ route('ups.proyectos.historial', $proyecto->id_proyecto) }}" title="Ver registro cronológico de cambios de fase y eventos">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-        <span>Historial de cambios</span>
-    </a>
-
-    @if($proyecto->estado_expediente === 'en_tramite')
-        @php
-            $esJefe = auth()->user()->hasRole('jefe_ups');
-            $puedeEntregarMemoria = $proyecto->memoria && $proyecto->memoria->estado !== \App\Enums\EstadoMemoria::Entregada && in_array($proyecto->memoria->estado->value, ['aprobada', 'aprovada', 'esperando_firmas', 'lista'], true);
-            $conteoOpciones = 0;
-            if ($esJefe) {
-                $conteoOpciones += 4; // Finalizar, Ampliar, Retirar, Cancelar
-                if (auth()->user()->can('prorrogas.resolver')) {
-                    $conteoOpciones++;
-                }
-            }
-        @endphp
-
-        @if($puedeEntregarMemoria)
-            <button type="button" class="btn btn-primary" data-project-modal="modal-entregar-memoria" title="Registrar entrega de memoria física y finalizar expediente">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-                <span>Entregar y finalizar</span>
-            </button>
-        @endif
-
-        @if($conteoOpciones > 0)
-            <details class="project-actions-menu">
-                <summary class="btn" title="Opciones extraordinarias y trámites administrativos">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
-                    <span>Más opciones</span>
-                </summary>
-                <div class="project-actions-popover" role="menu" aria-label="Acciones del proyecto">
-                    @if($esJefe)
-                        <button type="button" role="menuitem" style="color: #15803d; font-weight: 600;" data-project-modal="modal-finalizar">Finalizar proyecto</button>
-                        <button type="button" role="menuitem" data-project-modal="modal-ampliar">Ampliar plazo</button>
-                        @can('prorrogas.resolver')<button type="button" role="menuitem" data-project-modal="modal-prorroga">Registrar prórroga</button>@endcan
-                        <button type="button" role="menuitem" data-project-modal="modal-retirar">Retirar estudiante</button>
-                        <button type="button" role="menuitem" class="project-actions-danger" data-project-modal="modal-cancelar">Cancelar proyecto</button>
-                    @endif
-                </div>
-            </details>
-        @endif
-        <a class="btn btn-primary" href="{{ route('ups.proyectos.edit', $proyecto->id_proyecto) }}" title="Modificar datos del proyecto y participantes">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-            <span>Editar proyecto</span>
+    <div class="project-page-actions">
+        <a class="btn" href="{{ route('ups.proyectos.index') }}" title="Volver al listado general de proyectos">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Volver a proyectos</span>
         </a>
-    @endif
+
+        <a class="btn" href="{{ route('ups.proyectos.documentos', $proyecto->id_proyecto) }}" title="Ver repositorio completo de documentos y archivos adjuntos">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            <span>Todos los documentos ({{ $proyecto->documentos->count() }})</span>
+        </a>
+
+        <a class="btn" href="{{ route('ups.proyectos.historial', $proyecto->id_proyecto) }}" title="Ver registro cronológico de cambios de fase y eventos">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <span>Historial de cambios</span>
+        </a>
+
+        @if($proyecto->estado_expediente === 'en_tramite')
+            @php
+                $esJefe = auth()->user()->hasRole('jefe_ups');
+                $puedeEntregarMemoria = $proyecto->memoria && $proyecto->memoria->estado !== \App\Enums\EstadoMemoria::Entregada && in_array($proyecto->memoria->estado->value, ['aprobada', 'aprovada', 'esperando_firmas', 'lista'], true);
+                $conteoOpciones = 0;
+                if ($esJefe) {
+                    $conteoOpciones += 4; // Finalizar, Ampliar, Retirar, Cancelar
+                    if (auth()->user()->can('prorrogas.resolver')) {
+                        $conteoOpciones++;
+                    }
+                }
+            @endphp
+
+            @if($puedeEntregarMemoria)
+                <button type="button" class="btn btn-primary" data-project-modal="modal-entregar-memoria" title="Registrar entrega de memoria física y finalizar expediente">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                    <span>Entregar y finalizar</span>
+                </button>
+            @endif
+
+            @if($conteoOpciones > 0)
+                <details class="project-actions-menu">
+                    <summary class="btn" title="Opciones extraordinarias y trámites administrativos">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                        <span>Más opciones</span>
+                    </summary>
+                    <div class="project-actions-popover" role="menu" aria-label="Acciones del proyecto">
+                        @if($esJefe)
+                            <button type="button" role="menuitem" style="color: #15803d; font-weight: 600;" data-project-modal="modal-finalizar">Finalizar proyecto</button>
+                            <button type="button" role="menuitem" data-project-modal="modal-ampliar">Ampliar plazo</button>
+                            @can('prorrogas.resolver')<button type="button" role="menuitem" data-project-modal="modal-prorroga">Registrar prórroga</button>@endcan
+                            <button type="button" role="menuitem" data-project-modal="modal-retirar">Retirar estudiante</button>
+                            <button type="button" role="menuitem" class="project-actions-danger" data-project-modal="modal-cancelar">Cancelar proyecto</button>
+                        @endif
+                    </div>
+                </details>
+            @endif
+            <a class="btn btn-primary" href="{{ route('ups.proyectos.edit', $proyecto->id_proyecto) }}" title="Modificar datos del proyecto y participantes">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                <span>Editar proyecto</span>
+            </a>
+        @endif
+    </div>
 @endsection
 
 @section('content')
+    <style>
+        .project-show-content {
+            --project-text-size: clamp(15px, .92rem + .12vw, 17px);
+            --project-caption-size: clamp(14px, .86rem + .1vw, 15.5px);
+            font-size: var(--project-text-size);
+            line-height: 1.5;
+        }
+
+        .project-show-content :is(p, a, button, label, input, select, textarea, th, td) {
+            font-size: var(--project-text-size) !important;
+            line-height: 1.5;
+        }
+
+        .project-show-content :is(small, .badge, .project-field-error) {
+            font-size: var(--project-caption-size) !important;
+            line-height: 1.45;
+        }
+
+        .project-show-content :is(span, strong) {
+            font-size: inherit !important;
+        }
+
+        .project-show-content span.muted {
+            font-size: var(--project-caption-size) !important;
+        }
+
+        .project-show-content .status-current-col > div[style*="font-size"] {
+            font-size: clamp(18px, 1.1rem + .2vw, 22px) !important;
+        }
+
+        .project-show-content .status-next-col > div[style*="font-size"] {
+            font-size: var(--project-text-size) !important;
+        }
+
+        .project-show-content div[style*="font-size: 12.5px"] {
+            font-size: var(--project-text-size) !important;
+        }
+
+        .actions:has(> .project-page-actions) {
+            flex: 1 1 520px;
+            justify-content: flex-end;
+            min-width: min(100%, 320px);
+        }
+
+        .project-page-actions {
+            display: flex;
+            width: 100%;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 9px;
+        }
+
+        .project-page-actions .btn {
+            min-height: 44px;
+            gap: 8px;
+            padding: 0 14px;
+            font-size: clamp(14px, .84rem + .1vw, 16px) !important;
+            line-height: 1.3;
+        }
+
+        .project-page-actions .btn svg {
+            width: 17px;
+            height: 17px;
+            flex: 0 0 auto;
+        }
+
+        @media (max-width: 650px) {
+            .actions:has(> .project-page-actions) {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .project-page-actions {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
+                justify-content: stretch;
+            }
+
+            .project-page-actions > .btn,
+            .project-page-actions > .project-actions-menu,
+            .project-page-actions > .project-actions-menu > summary {
+                width: 100%;
+            }
+        }
+    </style>
     @php
         $nombresFases = [
-            'inscripcion' => ['actual' => 'Inscripción', 'siguiente' => 'anteproyecto', 'sig_nombre' => 'Anteproyecto'],
-            'anteproyecto' => ['actual' => 'Anteproyecto', 'siguiente' => 'avance_50', 'sig_nombre' => 'Avance 50%'],
-            'avance_50' => ['actual' => 'Avance 50%', 'siguiente' => 'memoria_final', 'sig_nombre' => 'Memoria final'],
-            'memoria_final' => ['actual' => 'Memoria final', 'siguiente' => 'finalizacion', 'sig_nombre' => 'Finalización'],
-            'finalizacion' => ['actual' => 'Finalización', 'siguiente' => null, 'sig_nombre' => null],
+            'inscripcion' => ['actual' => 'Inscripción', 'anterior' => null, 'ant_nombre' => null, 'siguiente' => 'anteproyecto', 'sig_nombre' => 'Anteproyecto'],
+            'anteproyecto' => ['actual' => 'Anteproyecto', 'anterior' => 'inscripcion', 'ant_nombre' => 'Inscripción', 'siguiente' => 'avance_50', 'sig_nombre' => 'Avance 50%'],
+            'avance_50' => ['actual' => 'Avance 50%', 'anterior' => 'anteproyecto', 'ant_nombre' => 'Anteproyecto', 'siguiente' => 'memoria_final', 'sig_nombre' => 'Memoria final'],
+            'memoria_final' => ['actual' => 'Memoria final', 'anterior' => 'avance_50', 'ant_nombre' => 'Avance 50%', 'siguiente' => 'finalizacion', 'sig_nombre' => 'Finalización'],
+            'finalizacion' => ['actual' => 'Finalización', 'anterior' => 'memoria_final', 'ant_nombre' => 'Memoria final', 'siguiente' => null, 'sig_nombre' => null],
         ];
-        $infoFase = $nombresFases[$proyecto->fase_actual] ?? ['actual' => $proyecto->fase_actual, 'siguiente' => null, 'sig_nombre' => null];
+        $infoFase = $nombresFases[$proyecto->fase_actual] ?? ['actual' => $proyecto->fase_actual, 'anterior' => null, 'ant_nombre' => null, 'siguiente' => null, 'sig_nombre' => null];
         $docFaseActual = $proyecto->documentos->firstWhere('fase', $proyecto->fase_actual);
 
         // Si la fase actual es memoria_final y la memoria ya tiene documento registrado, sincronizar el documento
@@ -101,6 +189,7 @@
         $prorrogaActiva = $extensionVigente;
     @endphp
 
+    <div class="project-show-content">
     <!-- 1. Ficha del Proyecto, Estado Actual y Siguiente Paso -->
     <section class="card">
         <div class="card-head">
@@ -402,6 +491,13 @@
                                 <span class="muted" style="font-size: 12px;">Pendiente de Jefatura UPS</span>
                             @endif
                         @endif
+
+                        @if($infoFase['anterior'])
+                            <form method="POST" action="{{ route('ups.proyectos.retrocederFase', $proyecto->id_proyecto) }}" style="margin-top: 10px;">
+                                @csrf
+                                <button class="btn btn-small" type="submit">← Retroceder a {{ $infoFase['ant_nombre'] }}</button>
+                            </form>
+                        @endif
                     </div>
                 </div>
             @endif
@@ -643,8 +739,8 @@
         @endif
 
         <style>
-            .project-actions-menu{position:relative}.project-actions-menu>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}.project-actions-menu>summary::-webkit-details-marker{display:none}.project-actions-menu>summary:after{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;content:"";transform:rotate(45deg) translateY(-2px)}.project-actions-menu[open]>summary:after{transform:rotate(225deg) translate(-1px,-1px)}
-            .project-actions-popover{position:absolute;z-index:30;top:calc(100% + 7px);right:0;min-width:205px;padding:5px;border:1px solid var(--border);border-radius:9px;background:#fff;box-shadow:0 10px 28px #17283a20}.project-actions-popover button{display:block;width:100%;padding:10px;border:0;border-radius:6px;color:#243347;background:transparent;font:inherit;font-size:13px;text-align:left;cursor:pointer}.project-actions-popover button:hover{color:var(--red);background:var(--pale)}.project-actions-popover .project-actions-danger{color:var(--red)}
+            .project-actions-menu{position:relative}.project-actions-menu>summary{display:flex;min-height:44px;align-items:center;justify-content:center;gap:8px;padding:0 14px;cursor:pointer;list-style:none;font-size:clamp(14px,.84rem + .1vw,16px)!important;white-space:nowrap}.project-actions-menu>summary::-webkit-details-marker{display:none}.project-actions-menu>summary svg{width:17px;height:17px;flex:0 0 auto}.project-actions-menu>summary:after{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;content:"";transform:rotate(45deg) translateY(-2px)}.project-actions-menu[open]>summary:after{transform:rotate(225deg) translate(-1px,-1px)}
+            .project-actions-popover{position:absolute;z-index:30;top:calc(100% + 7px);right:0;width:max-content;min-width:250px;max-width:min(320px,calc(100vw - 28px));padding:6px;border:1px solid var(--border);border-radius:10px;background:#fff;box-shadow:0 12px 32px #17283a24}.project-actions-popover button{display:block;width:100%;min-height:46px;padding:10px 12px;border:0;border-radius:7px;color:#243347;background:transparent;font:inherit;font-size:clamp(15px,.9rem + .15vw,17px);line-height:1.4;text-align:left;cursor:pointer}.project-actions-popover button:hover{color:var(--red);background:var(--pale)}.project-actions-popover .project-actions-danger{color:var(--red)}
             .project-action-dialog{width:min(600px,calc(100vw - 28px));max-height:min(88vh,800px);padding:0;border:1px solid var(--border);border-radius:12px;color:#243347;background:#fff;box-shadow:0 24px 70px #17283a40}.project-action-dialog::backdrop{background:#14223580;backdrop-filter:blur(2px)}.project-action-dialog>form{display:grid;gap:16px;padding:22px}.project-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:14px}.project-dialog-head h2{margin:0;color:#233247;font-size:19px}.project-dialog-close{width:32px;height:32px;border:0;border-radius:7px;color:#667386;background:transparent;font-size:25px;line-height:1;cursor:pointer}.project-dialog-close:hover{color:var(--red);background:var(--pale)}.project-action-dialog p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.project-action-dialog .field{min-width:0}.project-action-dialog .field textarea{min-height:100px}.project-field-error{color:var(--red);font-size:12px}.project-action-dialog .form-actions{display:flex;justify-content:flex-end;gap:9px;margin:0;padding:0 22px 22px}
         </style>
         <script>
@@ -665,4 +761,5 @@
             })();
         </script>
     @endif
+    </div>
 @endsection

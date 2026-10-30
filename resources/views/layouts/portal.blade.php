@@ -18,76 +18,22 @@
         .btn{display:inline-flex;min-height:39px;align-items:center;justify-content:center;gap:7px;padding:0 14px;border:1px solid #d8e0e9;border-radius:7px;color:#344459;background:#fff;font:inherit;font-size:12px;font-weight:650;text-decoration:none;cursor:pointer}.btn:hover{background:#f8fafc}.btn:disabled{cursor:not-allowed;opacity:.55}.btn-primary{border-color:var(--red);color:#fff;background:var(--red)}.btn-primary:hover{background:#86142d}.btn-soft{border-color:#f4d4dc;color:var(--red);background:var(--pale)}.btn-small{min-height:31px;padding:0 10px;font-size:11px}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;text-align:left}.table th{padding:11px 14px;border-block:1px solid var(--border);color:#6c7989;background:#f9fafb;font-size:10px;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap}.table td{padding:13px 14px;border-bottom:1px solid #edf0f4;color:#566476;font-size:12px;vertical-align:middle}.table tr:last-child td{border-bottom:0}.table td strong{color:#223247;font-weight:650}.table a{color:var(--red);font-weight:650;text-decoration:none}.table a:hover{text-decoration:underline}.table a.btn{text-decoration:none!important;font-weight:650}.table a.btn:hover{text-decoration:none!important}.table a.btn-primary{color:#ffffff!important;background:var(--red)!important;border-color:var(--red)!important}.table a.btn-primary:hover{color:#ffffff!important;background:#86142d!important;border-color:#86142d!important}.table a.btn-soft{color:var(--red)!important;background:var(--pale)!important;border-color:#f4d4dc!important}.table a.btn-soft:hover{color:#86142d!important;background:#f8dce3!important}.table a.btn:not(.btn-primary):not(.btn-soft){color:#344459!important;background:#fff;border-color:#d8e0e9}.table a.btn:not(.btn-primary):not(.btn-soft):hover{color:#1e293b!important;background:#f8fafc;border-color:#cbd5e1}.muted{color:var(--muted)}.badge{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;color:#58687a;background:#edf1f5;font-size:10px;font-weight:700;white-space:nowrap}.badge-success{color:#287448;background:#e8f6ee}.badge-warning{color:#95650b;background:#fff4db}.badge-danger{color:#ad3040;background:#fdebed}.badge-info{color:#32659e;background:#eaf2fd}.empty{padding:38px 20px!important;color:#798696!important;text-align:center!important}.pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;border-top:1px solid var(--border);color:var(--muted);font-size:12px}.pagination nav{display:flex;gap:5px}.pagination nav a,.pagination nav span{display:inline-flex;min-width:30px;min-height:30px;align-items:center;justify-content:center;padding:0 8px;border:1px solid var(--border);border-radius:6px;color:#35465b;text-decoration:none}.pagination nav span[aria-current]{color:#fff;background:var(--navy)}
         .alert{margin-bottom:16px;padding:12px 15px;border:1px solid #b8e4c9;border-radius:8px;color:#27623d;background:#eefaf2;font-size:13px}.alert-error{border-color:#f1c4cb;color:#9e2c3e;background:#fff2f3}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.detail{padding:14px;border:1px solid #e9edf2;border-radius:8px;background:#fbfcfd}.detail small{display:block;margin-bottom:6px;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.05em}.detail strong{color:#243449;font-size:13px}.row-title{display:flex;align-items:center;gap:9px}.status{display:inline-flex;align-items:center;gap:7px}.status:before{width:7px;height:7px;border-radius:50%;background:currentColor;content:""}.notice{padding:14px 16px;border:1px solid #f2d89b;border-radius:8px;color:#755413;background:#fff9e9;font-size:12px;line-height:1.55}.notice strong{display:block;margin-bottom:4px}.form-actions{display:flex;justify-content:flex-end;gap:9px;padding-top:8px}.check-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;max-height:260px;overflow:auto;padding:4px}.check-option{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border);border-radius:7px;font-size:12px}.check-option input{accent-color:var(--red)}
         @media(max-width:1000px){.main{padding:24px 20px}}@media(max-width:650px){.main{padding:22px 14px}.page-head{flex-direction:column}.grid{grid-template-columns:1fr}.filters .field{min-width:calc(50% - 8px)}.table th,.table td{padding-inline:10px}.pagination{align-items:flex-start;flex-direction:column}}
+        .brand-copy{font-size:var(--font-sm);letter-spacing:.015em;line-height:1.2;white-space:nowrap}
+        .user-avatar{min-height:52px;align-items:center;gap:9px;margin-bottom:0;padding:7px 4px 0}
+        .user-avatar::before{width:32px;height:32px;color:#42536a;background:#edf1f5;font-size:var(--font-xs);font-weight:700}
+        .user-meta{display:flex;min-width:0;flex:1;flex-direction:column;gap:2px}
+        .user-name{font-size:var(--font-sm);font-weight:650;line-height:1.25}
+        .user-role{overflow:hidden;color:var(--muted);font-size:var(--font-xs);font-weight:500;line-height:1.25;text-overflow:ellipsis;white-space:nowrap}
+        .sidebar-logout-form{flex:0 0 auto;margin:0}
+        .sidebar-logout{display:grid;width:30px;height:30px;place-items:center;margin-left:0;padding:0;border-color:transparent;color:var(--muted);background:transparent;font-size:0}
+        .sidebar-logout svg{width:16px;height:16px}
+        .sidebar-logout:hover{border-color:#f1d6dc;color:var(--sidebar-active);background:var(--pale)}
+        html.sidebar-collapsed .user-meta{display:none}
+        @include('layouts.partials.sidebar-styles')
     </style>
 </head>
 <body>
-@php
-    $nombre = auth()->user()->nombre_completo ?? 'Usuario';
-    $rolNombre = auth()->user()->hasRole('jefe_ups') ? 'Jefatura UPS' : 'Auxiliar UPS';
-    $iniciales = collect(explode(' ', $nombre))->filter()->take(2)->map(fn ($parte) => mb_substr($parte, 0, 1))->implode('');
-@endphp
-<aside class="sidebar" aria-label="Navegación principal">
-    <div class="sidebar-header">
-        <a class="brand-link" href="{{ route('ups.dashboard', [], false) }}" aria-label="Inicio UPS">
-            <img src="/images/auth/logo-fmo.jpeg" alt="FMO-UES">
-            <span class="brand-copy">UNIVERSIDAD DE EL SALVADOR<br>FACULTAD MULTIDISCIPLINARIA ORIENTAL</span>
-        </a>
-        <button class="sidebar-toggle" type="button" aria-controls="sidebar-nav" aria-expanded="true" aria-label="Contraer menú" title="Contraer menú">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 18-6-6 6-6"/></svg>
-        </button>
-    </div>
-    <nav class="side-nav" id="sidebar-nav" aria-label="Módulos UPS">
-        <a class="nav-item {{ request()->routeIs('ups.dashboard') ? 'active' : '' }}" href="{{ route('ups.dashboard', [], false) }}" @if(request()->routeIs('ups.dashboard')) aria-current="page" @endif aria-label="Dashboard" title="Dashboard">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"></rect><rect x="13" y="3" width="8" height="5" rx="1.5"></rect><rect x="13" y="10" width="8" height="11" rx="1.5"></rect><rect x="3" y="13" width="8" height="8" rx="1.5"></rect></svg>
-            <span>Dashboard</span>
-        </a>
-        <a class="nav-item {{ request()->routeIs('ups.estudiantes.*') ? 'active' : '' }}" href="{{ route('ups.estudiantes.index', [], false) }}" aria-label="Estudiantes" title="Estudiantes">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
-            <span>Estudiantes</span>
-        </a>
-        <details class="nav-group" @if(request()->routeIs('ups.proyectos.*', 'ups.prorrogas.*', 'ups.plazos.*')) open @endif>
-            <summary class="nav-group-toggle {{ request()->routeIs('ups.proyectos.*', 'ups.prorrogas.*', 'ups.plazos.*') ? 'active' : '' }}" aria-label="Proyectos y seguimiento" title="Proyectos y seguimiento">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 8 9 5 9-5M3 8v9l9 5 9-5V8M12 13v9"></path></svg>
-                <span>Proyectos</span>
-            </summary>
-            <div class="nav-subnav">
-                <a class="nav-child {{ request()->routeIs('ups.proyectos.*') ? 'active' : '' }}" href="{{ route('ups.proyectos.index', [], false) }}">Proyectos</a>
-                <a class="nav-child {{ request()->routeIs('ups.prorrogas.*') ? 'active' : '' }}" href="{{ route('ups.prorrogas.index', [], false) }}">Prórrogas</a>
-                <a class="nav-child {{ request()->routeIs('ups.plazos.*') ? 'active' : '' }}" href="{{ route('ups.plazos.index', [], false) }}">Plazos</a>
-            </div>
-        </details>
-        <a class="nav-item {{ request()->routeIs('ups.memorias.*') ? 'active' : '' }}" href="{{ route('ups.memorias.index', [], false) }}" aria-label="Memorias" title="Memorias">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l5 5v13H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path><path d="M14 3v6h6M8 13h8M8 17h8"></path></svg>
-            <span>Memorias</span>
-        </a>
-        @canany(['estadisticas.consultar', 'estadisticas.exportar'])
-            <a class="nav-item {{ request()->routeIs('ups.estadisticas.*') ? 'active' : '' }}" href="{{ route('ups.estadisticas.index', [], false) }}" aria-label="Estadísticas" title="Estadísticas">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m8 10V4m8 16v-7M2 20h20"></path></svg>
-                <span>Estadísticas</span>
-            </a>
-        @endcanany
-        @if(auth()->user()->hasRole('jefe_ups'))
-            <details class="nav-group" @if(request()->routeIs('admin.*')) open @endif>
-                <summary class="nav-group-toggle {{ request()->routeIs('admin.*') ? 'active' : '' }}" aria-label="Administración" title="Administración">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3"></circle><path d="M5 20a7 7 0 0 1 14 0M19 8h3M20.5 6.5v3"></path></svg>
-                    <span>Administración</span>
-                </summary>
-                <div class="nav-subnav">
-                    <a class="nav-child {{ request()->routeIs('admin.usuarios.*') ? 'active' : '' }}" href="{{ route('admin.usuarios.index', [], false) }}">Usuarios</a>
-                    <a class="nav-child {{ request()->routeIs('admin.auditoria.*') ? 'active' : '' }}" href="{{ route('admin.auditoria.index', [], false) }}">Auditoría administrativa</a>
-                    <a class="nav-child {{ request()->routeIs('admin.areas.*') ? 'active' : '' }}" href="{{ route('admin.areas.index', [], false) }}">Áreas de conocimiento</a>
-                    <a class="nav-child {{ request()->routeIs('admin.catalogos.*', 'admin.carreras.*', 'admin.departamentos.*') ? 'active' : '' }}" href="{{ route('admin.catalogos.index', [], false) }}">Carreras y departamentos</a>
-                    <a class="nav-child {{ request()->routeIs('admin.plantillas.*') ? 'active' : '' }}" href="{{ route('admin.plantillas.index', [], false) }}">Plantillas oficiales</a>
-                </div>
-            </details>
-        @endif
-    </nav>
-    <div class="sidebar-spacer"></div>
-    <div class="user-avatar" data-initials="{{ $iniciales }}" aria-label="Usuario: {{ $nombre }}">
-        <span class="user-name">{{ $nombre }} · {{ $rolNombre }}</span>
-        <form method="POST" action="{{ route('logout', [], false) }}">@csrf<button class="sidebar-logout" type="submit">Cerrar sesión</button></form>
-    </div>
-</aside>
+@include('layouts.partials.sidebar')
 <main class="main">
     <header class="page-head"><div><h1>@yield('heading', 'Sistema de Proyección Social')</h1><p>@yield('subtitle', 'Unidad de Proyección Social · FMO-UES')</p></div><div class="actions">@yield('page-actions')</div></header>
     @if(session('success'))<div class="alert" role="status">{{ session('success') }}</div>@endif
@@ -108,25 +54,49 @@
     try {
         const savedPreference = localStorage.getItem(preferenceKey) ?? localStorage.getItem(legacyKey);
         const prefersCollapsedByDefault = window.matchMedia('(max-width: 1180px)').matches;
-        if (savedPreference === 'true' || (savedPreference === null && prefersCollapsedByDefault)) {
+        if (savedPreference === 'true' || window.matchMedia('(max-width: 650px)').matches || (savedPreference === null && prefersCollapsedByDefault)) {
             root.classList.add('sidebar-collapsed');
         }
     } catch (error) {
         // Fallback si localStorage no está disponible
     }
 
+    const navGroups = [...document.querySelectorAll('.nav-group')];
+
     const updateToggle = () => {
-        const collapsed = root.classList.contains('sidebar-collapsed');
+        const collapsed = root.classList.contains('sidebar-collapsed') && !root.classList.contains('sidebar-group-expanded');
         sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
         sidebarToggle.setAttribute('aria-label', collapsed ? 'Expandir menú' : 'Contraer menú');
         sidebarToggle.setAttribute('title', collapsed ? 'Expandir menú' : 'Contraer menú');
     };
 
-    updateToggle();
+    const updateExpandedGroup = () => {
+        root.classList.toggle('sidebar-group-expanded', navGroups.some(group => group.open));
+        updateToggle();
+    };
+
+    navGroups.forEach(group => group.addEventListener('toggle', updateExpandedGroup));
+    updateExpandedGroup();
 
     sidebarToggle.addEventListener('click', () => {
-        root.classList.toggle('sidebar-collapsed');
-        updateToggle();
+        const isExpanded = !root.classList.contains('sidebar-collapsed') || root.classList.contains('sidebar-group-expanded');
+
+        if (isExpanded) {
+            root.classList.add('sidebar-collapsed');
+            navGroups.forEach(group => {
+                group.open = false;
+            });
+            root.classList.remove('sidebar-group-expanded');
+        } else if (window.matchMedia('(max-width: 650px)').matches) {
+            root.classList.add('sidebar-collapsed');
+            navGroups.forEach(group => {
+                group.open = true;
+            });
+        } else {
+            root.classList.remove('sidebar-collapsed');
+        }
+
+        updateExpandedGroup();
         try {
             const state = String(root.classList.contains('sidebar-collapsed'));
             localStorage.setItem(preferenceKey, state);
@@ -137,5 +107,148 @@
     });
 })();
 </script>
+<style>
+    :root {
+        --font-2xs: clamp(12px, .72rem + .1vw, 13px);
+        --font-xs: clamp(13px, .8rem + .15vw, 14.5px);
+        --font-sm: clamp(14px, .875rem + .18vw, 16px);
+        --font-base: clamp(16px, 1rem + .2vw, 18px);
+        --font-md: clamp(18px, 1.1rem + .25vw, 21px);
+        --font-lg: clamp(20px, 1.2rem + .35vw, 24px);
+    }
+
+    body {
+        min-width: 320px;
+        font-size: var(--font-base);
+        line-height: 1.55;
+    }
+
+    .main {
+        padding: clamp(24px, 2.2vw, 40px) clamp(20px, 2.4vw, 44px) 48px;
+    }
+
+    .page-head h1 {
+        font-size: clamp(28px, 1.6rem + .8vw, 36px);
+    }
+
+    .page-head p,
+    .card-head p {
+        font-size: var(--font-sm) !important;
+        line-height: 1.55;
+    }
+
+    .card-head h2 {
+        font-size: var(--font-md) !important;
+    }
+
+    .field label,
+    .table td,
+    .notice,
+    .alert,
+    .btn {
+        font-size: var(--font-sm) !important;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+        min-height: 44px;
+        font-size: var(--font-base) !important;
+    }
+
+    .table th,
+    .muted,
+    .badge,
+    .pagination,
+    .detail small,
+    .check-option,
+    .field small,
+    .card-head .badge {
+        font-size: var(--font-xs) !important;
+    }
+
+    .btn {
+        min-height: 44px;
+    }
+
+    .table-wrap {
+        overflow-x: auto;
+    }
+
+    @media (min-width: 1600px) {
+        .main {
+            padding-right: clamp(44px, 3vw, 64px);
+            padding-left: clamp(44px, 3vw, 64px);
+        }
+    }
+
+    @media (max-width: 650px) {
+        :root,
+        html.sidebar-collapsed {
+            --sidebar-width: 56px;
+        }
+
+        .sidebar {
+            padding-right: 7px;
+            padding-left: 7px;
+        }
+
+        .brand-copy,
+        .nav-item span,
+        .nav-group-toggle span,
+        .nav-group-toggle::after,
+        .nav-subnav,
+        .user-name,
+        .sidebar-logout {
+            display: none;
+        }
+
+        .brand-link,
+        .nav-item,
+        .nav-group-toggle,
+        .user-avatar {
+            justify-content: center;
+            padding-right: 0;
+            padding-left: 0;
+        }
+
+        .main {
+            padding: 22px 12px 32px;
+        }
+
+        .page-head {
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .actions {
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .filters .field {
+            min-width: 100%;
+        }
+
+        .form-actions {
+            flex-wrap: wrap;
+        }
+
+        .card-head {
+            align-items: flex-start;
+            flex-wrap: wrap;
+            padding: 16px;
+        }
+
+        .card-body {
+            padding: 16px;
+        }
+
+        .pagination {
+            gap: 12px;
+        }
+    }
+</style>
 </body>
 </html>

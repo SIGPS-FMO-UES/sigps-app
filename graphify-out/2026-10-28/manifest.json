@@ -678,9 +678,9 @@
     "semantic_hash": ""
   },
   "resources/views/ups/proyectos/show.blade.php": {
-    "mtime": 1793251203.3650773,
-    "seen": 1793251326.9910665,
-    "ast_hash": "36e060219f74f95ee5c21090af27aa08",
+    "mtime": 1793252056.4860919,
+    "seen": 1793252087.077003,
+    "ast_hash": "6c1238e9a0838b1eb2efaaa901d18783",
     "semantic_hash": ""
   },
   "app/Http/Controllers/Api/V1/AuditoriaApiController.php": {
@@ -861,12 +861,6 @@
     "mtime": 1792994272.7778494,
     "seen": 1793068145.1110291,
     "ast_hash": "57dc658c80d4a1aa6545288ab16d22a4",
-    "semantic_hash": ""
-  },
-  "tests/Feature/PermisosProcesosExtraordinariosTest.php": {
-    "mtime": 1793251304.548893,
-    "seen": 1793251326.9910717,
-    "ast_hash": "370b8adaf7a2b5be8a3eabed9157cbee",
     "semantic_hash": ""
   }
 }

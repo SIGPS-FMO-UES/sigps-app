@@ -6,7 +6,7 @@
 <section class="notice"><strong>Bitácora de consulta</strong>Los eventos se presentan en orden cronológico y esta pantalla no ofrece acciones para editarlos o eliminarlos.</section>
 <section class="card" style="margin-top:18px"><div class="card-body"><form class="filters" method="GET" action="{{ route('admin.auditoria.index') }}">
     <div class="field"><label for="search">Buscar acción</label><input id="search" name="search" value="{{ $filtros['search'] ?? '' }}" maxlength="150" placeholder="Descripción del evento"></div>
-    <div class="field"><label for="usuario">Usuario</label><select id="usuario" name="usuario" onchange="this.form.requestSubmit()"><option value="">Todos</option>@foreach($usuarios as $usuario)<option value="{{ $usuario->id_usuario }}" @selected(($filtros['usuario'] ?? '') == $usuario->id_usuario)>{{ $usuario->nombre_completo }}</option>@endforeach</select></div>
+    <div class="field"><label for="usuario">Buscar usuario</label><input id="usuario" name="usuario" type="search" value="{{ $filtros['usuario'] ?? '' }}" maxlength="100" placeholder="Nombre o nombre de usuario"></div>
     <div class="field"><label for="desde">Desde</label><input id="desde" name="desde" type="date" value="{{ $filtros['desde'] ?? '' }}"></div>
     <div class="field"><label for="hasta">Hasta</label><input id="hasta" name="hasta" type="date" value="{{ $filtros['hasta'] ?? '' }}"></div>
     <button class="btn btn-primary" type="submit">Aplicar filtros</button><a class="btn" href="{{ route('admin.auditoria.index') }}">Limpiar</a>

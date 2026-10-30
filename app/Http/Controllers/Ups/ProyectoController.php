@@ -247,7 +247,7 @@ class ProyectoController extends Controller
             'proyecto_cancelado', 'estudiante_retirado', 'prorroga_registrada', 'ampliacion_aprobada', 'ampliacion_rechazada',
         ], true))->map(fn ($movimiento): array => [
             'fecha' => $movimiento->created_at,
-            'cambio' => ['fase_admitida' => 'Fase admitida', 'proyecto_finalizado' => 'Proyecto finalizado', 'proyecto_cancelado' => 'Proyecto cancelado', 'estudiante_retirado' => 'Estudiante retirado', 'observaciones_guardadas' => 'Observaciones guardadas', 'ampliacion_aprobada' => 'Ampliación aprobada', 'ampliacion_rechazada' => 'Ampliación rechazada', 'prorroga_registrada' => 'Prórroga registrada'][$movimiento->evento] ?? ucfirst(str_replace('_', ' ', $movimiento->evento)),
+            'cambio' => ['fase_admitida' => 'Fase admitida', 'fase_retrocedida' => 'Fase retrocedida', 'proyecto_finalizado' => 'Proyecto finalizado', 'proyecto_cancelado' => 'Proyecto cancelado', 'estudiante_retirado' => 'Estudiante retirado', 'observaciones_guardadas' => 'Observaciones guardadas', 'ampliacion_aprobada' => 'Ampliación aprobada', 'ampliacion_rechazada' => 'Ampliación rechazada', 'prorroga_registrada' => 'Prórroga registrada'][$movimiento->evento] ?? ucfirst(str_replace('_', ' ', $movimiento->evento)),
             'fase' => str_replace('_', ' ', ucfirst($movimiento->fase)),
             'responsable' => $movimiento->usuario?->nombre_completo ?? '—',
             'estado' => null,

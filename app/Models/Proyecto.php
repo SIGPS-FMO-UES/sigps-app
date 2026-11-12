@@ -238,7 +238,7 @@ class Proyecto extends Model
         $fechaInicio = $this->fecha_inicio;
         $memoria = $this->memoria;
         $estadoMemoria = $memoria?->estado;
-        $ahora = now();
+        $ahora = now()->startOfDay();
 
         if (is_string($estadoMemoria)) {
             $estadoMemoria = EstadoMemoria::tryFrom($estadoMemoria);
@@ -258,7 +258,7 @@ class Proyecto extends Model
 
         // 2. Plazo crítico: 18 meses cumplidos (Remisión a Junta Directiva según RN-04)
         $limite18Meses = $fechaInicio ? $fechaInicio->copy()->addMonths(18) : null;
-        if ($limite18Meses && $limite18Meses->isPast()) {
+        if ($limite18Meses && $limite18Meses->lt($ahora)) {
             $mesesVencido = (int) $limite18Meses->diffInMonths($ahora);
 
             return [
@@ -274,7 +274,7 @@ class Proyecto extends Model
         // 3. Plazo crítico: 3 meses cumplidos sin memoria (RN-03)
         if (! $memoria) {
             $limite3Meses = $fechaInicio ? $fechaInicio->copy()->addMonths(3) : null;
-            if ($limite3Meses && $limite3Meses->isPast()) {
+            if ($limite3Meses && $limite3Meses->lt($ahora)) {
                 $diasVencido = (int) $limite3Meses->diffInDays($ahora);
 
                 return [

@@ -73,8 +73,8 @@ class ProyectoController extends Controller
         // 2. Filtro rápido de Triaje (Chips superiores)
         if ($triajeActivo === 'urgentes') {
             $query->where(function ($urgentesQuery) use ($fechaLimiteMemoria, $fechaLimiteJunta): void {
-                $urgentesQuery->whereDate('fecha_inicio', '<=', $fechaLimiteJunta)
-                    ->orWhere(fn ($q) => $q->whereDate('fecha_inicio', '<=', $fechaLimiteMemoria)->whereDoesntHave('memoria'))
+                $urgentesQuery->whereDate('fecha_inicio', '<', $fechaLimiteJunta)
+                    ->orWhere(fn ($q) => $q->whereDate('fecha_inicio', '<', $fechaLimiteMemoria)->whereDoesntHave('memoria'))
                     ->orWhereHas('memoria', fn ($m) => $m->where('estado', EstadoMemoria::Observada->value));
             });
         } elseif ($triajeActivo === 'tramite') {
@@ -89,9 +89,9 @@ class ProyectoController extends Controller
                 ->orWhereHas('memoria', fn ($m) => $m->where('estado', EstadoMemoria::Entregada->value)));
         } elseif ($triajeActivo === 'al_dia') {
             $query->where('estado_expediente', '!=', 'finalizado')
-                ->whereDate('fecha_inicio', '>', $fechaLimiteJunta)
+                ->whereDate('fecha_inicio', '>=', $fechaLimiteJunta)
                 ->where(function ($alDia) use ($fechaLimiteMemoria): void {
-                    $alDia->whereDate('fecha_inicio', '>', $fechaLimiteMemoria)
+                    $alDia->whereDate('fecha_inicio', '>=', $fechaLimiteMemoria)
                         ->orWhereHas('memoria', fn ($m) => $m->whereNotIn('estado', [
                             EstadoMemoria::Observada->value,
                             EstadoMemoria::Entregada->value,
@@ -114,20 +114,20 @@ class ProyectoController extends Controller
                     : [$estado];
                 $q->whereHas('memoria', fn ($memorias) => $memorias->whereIn('estado', $estados));
             })
-            ->when(($filtros['plazo'] ?? null) === 'memoria', fn ($q) => $q->whereDate('fecha_inicio', '<=', $fechaLimiteMemoria)->whereDoesntHave('memoria'))
-            ->when(($filtros['plazo'] ?? null) === 'junta', fn ($q) => $q->whereDate('fecha_inicio', '<=', $fechaLimiteJunta))
+            ->when(($filtros['plazo'] ?? null) === 'memoria', fn ($q) => $q->whereDate('fecha_inicio', '<', $fechaLimiteMemoria)->whereDoesntHave('memoria'))
+            ->when(($filtros['plazo'] ?? null) === 'junta', fn ($q) => $q->whereDate('fecha_inicio', '<', $fechaLimiteJunta))
             ->when(($filtros['plazo'] ?? null) === 'alerta', fn ($q) => $q->where(fn ($alertas) => $alertas
-                ->where(fn ($memoriaVencida) => $memoriaVencida->whereDate('fecha_inicio', '<=', $fechaLimiteMemoria)->whereDoesntHave('memoria'))
-                ->orWhereDate('fecha_inicio', '<=', $fechaLimiteJunta)))
-            ->when(($filtros['plazo'] ?? null) === 'sin_alerta', fn ($q) => $q->whereDate('fecha_inicio', '>', $fechaLimiteJunta)
-                ->where(fn ($sinAlertaMemoria) => $sinAlertaMemoria->whereDate('fecha_inicio', '>', $fechaLimiteMemoria)->orWhereHas('memoria')));
+                ->where(fn ($memoriaVencida) => $memoriaVencida->whereDate('fecha_inicio', '<', $fechaLimiteMemoria)->whereDoesntHave('memoria'))
+                ->orWhereDate('fecha_inicio', '<', $fechaLimiteJunta)))
+            ->when(($filtros['plazo'] ?? null) === 'sin_alerta', fn ($q) => $q->whereDate('fecha_inicio', '>=', $fechaLimiteJunta)
+                ->where(fn ($sinAlertaMemoria) => $sinAlertaMemoria->whereDate('fecha_inicio', '>=', $fechaLimiteMemoria)->orWhereHas('memoria')));
 
         // 4. Algoritmo de Ordenamiento por Gravedad (Default)
         if ($ordenActivo === 'gravedad') {
             $query->orderByRaw("
                 CASE
-                    WHEN fecha_inicio <= '{$fechaLimiteJunta}' AND fecha_remision_junta IS NULL THEN 1
-                    WHEN fecha_inicio <= '{$fechaLimiteMemoria}' AND NOT EXISTS (SELECT 1 FROM memorias WHERE memorias.numero_proyecto = proyectos.numero_proyecto) THEN 2
+                    WHEN fecha_inicio < '{$fechaLimiteJunta}' AND fecha_remision_junta IS NULL THEN 1
+                    WHEN fecha_inicio < '{$fechaLimiteMemoria}' AND NOT EXISTS (SELECT 1 FROM memorias WHERE memorias.numero_proyecto = proyectos.numero_proyecto) THEN 2
                     WHEN EXISTS (SELECT 1 FROM memorias WHERE memorias.numero_proyecto = proyectos.numero_proyecto AND memorias.estado = 'observada') THEN 3
                     WHEN EXISTS (SELECT 1 FROM memorias WHERE memorias.numero_proyecto = proyectos.numero_proyecto AND memorias.estado IN ('recibido', 'en_revision', 'esperando_firmas')) THEN 4
                     WHEN estado_expediente = 'finalizado' OR EXISTS (SELECT 1 FROM memorias WHERE memorias.numero_proyecto = proyectos.numero_proyecto AND memorias.estado = 'entregada') THEN 6
@@ -149,8 +149,8 @@ class ProyectoController extends Controller
             'todos' => Proyecto::count(),
             'urgentes' => Proyecto::query()
                 ->where(function ($q) use ($fechaLimiteMemoria, $fechaLimiteJunta): void {
-                    $q->whereDate('fecha_inicio', '<=', $fechaLimiteJunta)
-                        ->orWhere(fn ($sub) => $sub->whereDate('fecha_inicio', '<=', $fechaLimiteMemoria)->whereDoesntHave('memoria'))
+                    $q->whereDate('fecha_inicio', '<', $fechaLimiteJunta)
+                        ->orWhere(fn ($sub) => $sub->whereDate('fecha_inicio', '<', $fechaLimiteMemoria)->whereDoesntHave('memoria'))
                         ->orWhereHas('memoria', fn ($m) => $m->where('estado', EstadoMemoria::Observada->value));
                 })->count(),
             'tramite' => Proyecto::query()

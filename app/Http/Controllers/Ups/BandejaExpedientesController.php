@@ -48,6 +48,18 @@ class BandejaExpedientesController extends Controller
             abort_if($posicion === false || $proyecto->fase_actual === 'finalizacion', 409, 'No hay una fase pendiente de admisión.');
             $faseAdmitida = $proyecto->fase_actual;
 
+            if ($faseAdmitida === 'inscripcion') {
+                abort_unless(
+                    $proyecto->documentos()
+                        ->where('fase', 'inscripcion')
+                        ->where('mime_type', 'application/pdf')
+                        ->where('tamano_bytes', '>', 0)
+                        ->exists(),
+                    422,
+                    'La inscripción requiere al menos un documento PDF válido.'
+                );
+            }
+
             if ($proyecto->fase_actual === 'memoria_final') {
                 $estadoMemoria = $proyecto->memoria?->estado;
                 abort_unless($estadoMemoria && in_array($estadoMemoria->value, [

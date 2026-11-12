@@ -475,6 +475,34 @@
                                         @endif
                                     </p>
                                 @endif
+                            @elseif($proyecto->fase_actual === 'anteproyecto')
+                                <div style="font-size: 12px; margin-bottom: 8px;">
+                                    Estado de revisión:
+                                    <strong>{{ ['pendiente' => 'Pendiente', 'aprobado' => 'Aprobado', 'rechazado' => 'Rechazado'][$proyecto->estado_anteproyecto] ?? 'Pendiente' }}</strong>
+                                </div>
+                                @if($proyecto->estado_anteproyecto === 'aprobado')
+                                    <form method="POST" action="{{ route('ups.proyectos.admitirFase', $proyecto->id_proyecto) }}" style="margin: 0;">
+                                        @csrf
+                                        <button class="btn btn-small" type="submit">Avanzar a {{ $infoFase['sig_nombre'] }} →</button>
+                                    </form>
+                                @elseif(auth()->user()->hasRole('jefe_ups'))
+                                    <form method="POST" action="{{ route('ups.proyectos.admitirFase', $proyecto->id_proyecto) }}" style="margin: 0 0 8px;">
+                                        @csrf
+                                        <input type="hidden" name="decision" value="aprobar">
+                                        <button class="btn btn-small btn-primary" type="submit">Aprobar anteproyecto</button>
+                                    </form>
+                                    <form method="POST" action="{{ route('ups.proyectos.admitirFase', $proyecto->id_proyecto) }}" style="margin: 0;">
+                                        @csrf
+                                        <input type="hidden" name="decision" value="rechazar">
+                                        <div class="field">
+                                            <label for="observaciones-anteproyecto">Observación de rechazo</label>
+                                            <textarea id="observaciones-anteproyecto" name="observaciones" minlength="3" maxlength="2000" required>{{ old('observaciones') }}</textarea>
+                                        </div>
+                                        <button class="btn btn-small" type="submit">Rechazar anteproyecto</button>
+                                    </form>
+                                @else
+                                    <p class="muted" style="margin: 0; font-size: 11.5px;">Pendiente de revisión por Jefatura UPS.</p>
+                                @endif
                             @else
                                 <form method="POST" action="{{ route('ups.proyectos.admitirFase', $proyecto->id_proyecto) }}" style="margin: 0;">
                                     @csrf

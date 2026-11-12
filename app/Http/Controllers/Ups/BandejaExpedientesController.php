@@ -39,9 +39,12 @@ class BandejaExpedientesController extends Controller
 
     public function admitirFase(Request $request, string $id): RedirectResponse
     {
-        $datos = $request->validate(['observaciones' => ['nullable', 'string', 'max:2000']]);
+        $datos = $request->validate([
+            'decision' => ['nullable', Rule::in(['aprobar', 'rechazar'])],
+            'observaciones' => [Rule::requiredIf($request->input('decision') === 'rechazar'), 'nullable', 'string', 'min:3', 'max:2000'],
+        ]);
 
-        DB::transaction(function () use ($id, $datos): void {
+        $mensaje = DB::transaction(function () use ($id, $datos): string {
             $proyecto = Proyecto::query()->lockForUpdate()->findOrFail($id);
             abort_unless($proyecto->estado_expediente === 'en_tramite', 409, 'El expediente ya fue finalizado.');
             $posicion = array_search($proyecto->fase_actual, self::FASES, true);
@@ -58,6 +61,38 @@ class BandejaExpedientesController extends Controller
                     422,
                     'La inscripción requiere al menos un documento PDF válido.'
                 );
+            }
+
+            if ($faseAdmitida === 'anteproyecto' && isset($datos['decision'])) {
+                abort_unless(auth()->user()->hasRole('jefe_ups'), 403, 'Solo Jefatura de UPS puede revisar el anteproyecto.');
+                abort_unless($proyecto->estado_anteproyecto !== 'aprobado', 409, 'El anteproyecto ya fue aprobado.');
+
+                $aprobado = $datos['decision'] === 'aprobar';
+                $estado = $aprobado ? 'aprobado' : 'rechazado';
+                $evento = $aprobado ? 'anteproyecto_aprobado' : 'anteproyecto_rechazado';
+
+                $proyecto->update(['estado_anteproyecto' => $estado]);
+                HistorialFaseProyecto::create([
+                    'proyecto_id' => $proyecto->id_proyecto,
+                    'fase' => 'anteproyecto',
+                    'evento' => $evento,
+                    'observaciones' => $datos['observaciones'] ?? null,
+                    'usuario_id' => auth()->id(),
+                ]);
+                LogAccion::create([
+                    'accion' => "Anteproyecto {$estado} para el proyecto #{$proyecto->id_proyecto}: {$proyecto->titulo}",
+                    'usuario' => auth()->id(),
+                ]);
+
+                return $aprobado
+                    ? 'El anteproyecto fue aprobado. La fase podrá avanzar cuando se complete el siguiente paso.'
+                    : 'El anteproyecto fue rechazado y la observación quedó registrada.';
+            }
+
+            abort_unless(! isset($datos['decision']), 409, 'La decisión solo puede registrarse durante la revisión del anteproyecto.');
+
+            if ($faseAdmitida === 'anteproyecto') {
+                abort_unless($proyecto->estado_anteproyecto === 'aprobado', 422, 'El anteproyecto debe estar aprobado antes de avanzar de fase.');
             }
 
             if ($proyecto->fase_actual === 'memoria_final') {
@@ -85,9 +120,11 @@ class BandejaExpedientesController extends Controller
                 'accion' => "Fase {$faseAdmitida} admitida para el proyecto #{$proyecto->id_proyecto}: {$proyecto->titulo}",
                 'usuario' => auth()->id(),
             ]);
+
+            return 'La fase fue admitida y quedó registrada en el historial del expediente.';
         });
 
-        return back()->with('success', 'La fase fue admitida y quedó registrada en el historial del expediente.');
+        return back()->with('success', $mensaje);
     }
 
     public function retrocederFase(Request $request, string $id): RedirectResponse

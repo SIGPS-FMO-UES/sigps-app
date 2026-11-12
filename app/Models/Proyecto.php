@@ -27,6 +27,7 @@ use Illuminate\Support\Carbon;
     'area_de_conocimiento',
     'documento',
     'fase_actual',
+    'estado_anteproyecto',
     'estado_expediente',
     'fecha_radicado',
     'fecha_finalizacion',

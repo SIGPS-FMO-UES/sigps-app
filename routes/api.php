@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\AuthApiController;
 use App\Http\Controllers\Api\V1\CarreraApiController;
+use App\Http\Controllers\Api\V1\CertificacionApiController;
 use App\Http\Controllers\Api\V1\DepartamentoApiController;
 use App\Http\Controllers\Api\V1\EstadisticaApiController;
 use App\Http\Controllers\Api\V1\EstudianteApiController;
@@ -60,6 +61,11 @@ Route::prefix('v1')->group(function () {
 
         // 3. Endpoints REST de la Oficina UPS (exclusivo personal UPS)
         Route::middleware(['role:auxiliar_ups|jefe_ups'])->prefix('ups')->group(function () {
+            Route::post('/certificaciones/{id}/entrega', [CertificacionApiController::class, 'marcarEntregada'])
+                ->whereNumber('id')
+                ->middleware('permission:certificaciones.registrar_entrega')
+                ->name('api.v1.ups.certificaciones.entrega');
+
             // Estudiantes y Expedientes
             Route::get('/estudiantes', [EstudianteApiController::class, 'index']);
             Route::get('/estudiantes/{identificador}', [EstudianteApiController::class, 'show']);

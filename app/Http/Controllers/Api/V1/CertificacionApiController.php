@@ -88,18 +88,37 @@ class CertificacionApiController extends Controller
             'firma_receptor' => ['nullable', 'string', 'max:255'],
         ]);
 
-        $certificacion = Certificacion::query()->with(['proyecto', 'estudiante', 'emisor'])->findOrFail($id);
+        $certificacion = DB::transaction(function () use ($datos, $id): Certificacion {
+            $certificacion = Certificacion::query()
+                ->with(['proyecto', 'estudiante', 'emisor'])
+                ->lockForUpdate()
+                ->findOrFail($id);
+            $firmaReceptor = $datos['firma_receptor'] ?? $certificacion->estudiante->nombre_completo;
 
-        $certificacion->update([
-            'fecha_entrega' => $datos['fecha_entrega'],
-            'firma_receptor' => $datos['firma_receptor'] ?? $certificacion->estudiante->nombre_completo,
-            'entregada_por' => auth()->id() ?? 1,
-        ]);
+            if ($certificacion->fecha_entrega !== null) {
+                abort_unless(
+                    $certificacion->fecha_entrega->toDateString() === $datos['fecha_entrega']
+                        && $certificacion->firma_receptor === $firmaReceptor,
+                    409,
+                    'La certificación ya fue entregada con otros datos.'
+                );
 
-        LogAccion::create([
-            'accion' => "API: Entrega física de certificación #{$certificacion->id_certificacion} (Folio: {$certificacion->folio}).",
-            'usuario' => auth()->id() ?? 1,
-        ]);
+                return $certificacion;
+            }
+
+            $certificacion->update([
+                'fecha_entrega' => $datos['fecha_entrega'],
+                'firma_receptor' => $firmaReceptor,
+                'entregada_por' => auth()->id() ?? 1,
+            ]);
+
+            LogAccion::create([
+                'accion' => "API: Entrega física de certificación #{$certificacion->id_certificacion} (Folio: {$certificacion->folio}).",
+                'usuario' => auth()->id() ?? 1,
+            ]);
+
+            return $certificacion;
+        });
 
         return response()->json([
             'status' => 'success',

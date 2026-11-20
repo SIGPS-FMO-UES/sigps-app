@@ -9,7 +9,7 @@ use Illuminate\Http\JsonResponse;
 class PlazoApiController extends Controller
 {
     /**
-     * Tablero de alertas de plazos críticos (18 meses a Junta Directiva y memorias).
+     * Tablero de alertas según fecha final del proyecto o, si falta, el hito de 18 meses.
      */
     public function alertas(): JsonResponse
     {
@@ -23,12 +23,15 @@ class PlazoApiController extends Controller
 
         $alertas = $proyectos->map(function (Proyecto $p) use ($ahora) {
             $mesesTranscurridos = $p->fecha_inicio ? $ahora->diffInMonths($p->fecha_inicio) : 0;
-            $diasPara18Meses = $p->fecha_inicio ? (int) $ahora->diffInDays($p->fecha_inicio->copy()->addMonths(18), false) : 0;
+            $fechaHito18Meses = $p->fecha_inicio?->copy()->addMonths(18);
+            $diasPara18Meses = $fechaHito18Meses ? (int) $ahora->diffInDays($fechaHito18Meses, false) : 0;
+            $fechaVencimiento = $p->fecha_final ?? $fechaHito18Meses;
+            $diasParaVencimiento = $fechaVencimiento ? (int) $ahora->diffInDays($fechaVencimiento, false) : 0;
 
             $nivelAlerta = 'normal';
-            if ($diasPara18Meses <= 0) {
-                $nivelAlerta = 'critico'; // Vencido el plazo de 18 meses
-            } elseif ($diasPara18Meses <= 60) {
+            if ($diasParaVencimiento <= 0) {
+                $nivelAlerta = 'critico'; // Vencido el plazo vigente del proyecto
+            } elseif ($diasParaVencimiento <= 60) {
                 $nivelAlerta = 'advertencia'; // Próximo a vencer (menos de 2 meses)
             }
 
@@ -39,6 +42,8 @@ class PlazoApiController extends Controller
                 'fecha_inicio' => $p->fecha_inicio?->toDateString(),
                 'meses_transcurridos' => $mesesTranscurridos,
                 'dias_para_18_meses' => $diasPara18Meses,
+                'fecha_vencimiento' => $fechaVencimiento?->toDateString(),
+                'dias_para_vencimiento' => $diasParaVencimiento,
                 'nivel_alerta' => $nivelAlerta,
                 'remitido_junta' => $p->fecha_remision_junta !== null,
             ];

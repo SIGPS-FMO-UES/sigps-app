@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Enums\EstadoMemoria;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\CertificacionResource;
 use App\Models\Certificacion;
@@ -48,6 +49,21 @@ class CertificacionApiController extends Controller
 
         $certificacion = DB::transaction(function () use ($datos): Certificacion {
             $proyecto = Proyecto::query()->with('memoria')->findOrFail($datos['proyecto_id']);
+            $estadoMemoria = $proyecto->memoria?->estado;
+
+            abort_unless(
+                $proyecto->fase_actual === 'finalizacion'
+                    && $estadoMemoria
+                    && in_array($estadoMemoria->value, [
+                        EstadoMemoria::Aprobada->value,
+                        EstadoMemoria::Aprovada->value,
+                        EstadoMemoria::EsperandoFirmas->value,
+                        EstadoMemoria::Lista->value,
+                        EstadoMemoria::Entregada->value,
+                    ], true),
+                422,
+                'El proyecto debe completar las fases y tener la memoria aprobada antes de emitir la certificación.'
+            );
 
             // Verificación de elegibilidad
             $participa = $proyecto->estudiantes()->where('estudiantes.id_estudiante', $datos['estudiante_id'])->exists();

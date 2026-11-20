@@ -61,6 +61,10 @@ Route::prefix('v1')->group(function () {
 
         // 3. Endpoints REST de la Oficina UPS (exclusivo personal UPS)
         Route::middleware(['role:auxiliar_ups|jefe_ups'])->prefix('ups')->group(function () {
+            Route::post('/certificaciones', [CertificacionApiController::class, 'store'])
+                ->middleware('role:jefe_ups')
+                ->name('api.v1.ups.certificaciones.store');
+
             Route::post('/certificaciones/{id}/entrega', [CertificacionApiController::class, 'marcarEntregada'])
                 ->whereNumber('id')
                 ->middleware('permission:certificaciones.registrar_entrega')

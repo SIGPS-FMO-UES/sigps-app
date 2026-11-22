@@ -95,4 +95,16 @@ class SimplifiedStudentProjectFlowTest extends TestCase
             'accion' => 'Apertura del expediente del proyecto #92801 (ID #'.$proyecto->id_proyecto.'): Proyecto sintético QA-28',
         ]);
     }
+
+    public function test_project_form_uses_same_origin_urls_for_student_ajax(): void
+    {
+        $auxiliar = User::factory()->create();
+        $auxiliar->assignRole('auxiliar_ups');
+
+        $this->actingAs($auxiliar)
+            ->get(route('ups.proyectos.create'))
+            ->assertOk()
+            ->assertSee('fetch(`/ups/estudiantes/buscar?q=${encodeURIComponent(query)}`, {', false)
+            ->assertSee('fetch(`/ups/estudiantes/rapido`, {', false);
+    }
 }

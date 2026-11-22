@@ -1039,7 +1039,7 @@
             spinner.style.display = 'block';
 
             searchTimeout = setTimeout(() => {
-                fetch(`{{ route('ups.estudiantes.buscar') }}?q=${encodeURIComponent(query)}`, {
+                fetch(`{{ route('ups.estudiantes.buscar', [], false) }}?q=${encodeURIComponent(query)}`, {
                     headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }
                 })
                 .then(res => res.json())
@@ -1165,7 +1165,7 @@
                 carreras: carreraId ? [parseInt(carreraId, 10)] : []
             };
 
-            fetch(`{{ route('ups.estudiantes.storeRapido') }}`, {
+            fetch(`{{ route('ups.estudiantes.storeRapido', [], false) }}`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

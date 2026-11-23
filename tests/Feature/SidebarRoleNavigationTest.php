@@ -57,7 +57,9 @@ class SidebarRoleNavigationTest extends TestCase
         $auxiliar->assignRole('auxiliar_ups');
         $this->actingAs($auxiliar);
 
-        $this->get(route('ups.proyectos.index'))
+        $response = $this->get(route('ups.proyectos.index'));
+
+        $response
             ->assertOk()
             ->assertSee('class="nav-group"', false)
             ->assertSee('class="nav-child active"', false)
@@ -65,6 +67,11 @@ class SidebarRoleNavigationTest extends TestCase
             ->assertSee('class="sidebar-toggle"', false)
             ->assertSee('@media (max-width: 650px)', false)
             ->assertSee('.nav-item span', false);
+
+        $this->assertMatchesRegularExpression(
+            '/<details\b[^>]*class="nav-group"[^>]*\bopen\b[^>]*>/',
+            $response->getContent()
+        );
 
     }
 }

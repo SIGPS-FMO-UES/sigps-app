@@ -25,7 +25,7 @@ class BandejaExpedientesController extends Controller
             'estado' => ['nullable', Rule::in(['en_tramite', 'finalizado', 'cancelado'])],
         ]);
 
-        $expedientes = Proyecto::query()->with(['areaConocimiento', 'estudiantes', 'memoria'])
+        $expedientes = Proyecto::query()->with(['areaConocimiento', 'estudiantes', 'memoria', 'documentos'])
             ->when($filtros['search'] ?? null, fn ($query, $search) => $query->where(fn ($q) => $q
                 ->where('titulo', 'ilike', "%{$search}%")
                 ->orWhereHas('estudiantes', fn ($estudiantes) => $estudiantes->where('due', 'ilike', "%{$search}%")
@@ -93,6 +93,15 @@ class BandejaExpedientesController extends Controller
 
             if ($faseAdmitida === 'anteproyecto') {
                 abort_unless($proyecto->estado_anteproyecto === 'aprobado', 422, 'El anteproyecto debe estar aprobado antes de avanzar de fase.');
+                abort_unless(
+                    $proyecto->documentos()
+                        ->where('fase', 'avance_50')
+                        ->where('mime_type', 'application/pdf')
+                        ->where('tamano_bytes', '>', 0)
+                        ->exists(),
+                    422,
+                    'Para avanzar al 50 % se requiere un documento PDF válido de esa fase.'
+                );
             }
 
             if ($proyecto->fase_actual === 'memoria_final') {

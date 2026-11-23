@@ -17,6 +17,8 @@
         @if($proyecto->estado_expediente === 'en_tramite' && $proyecto->fase_actual !== 'finalizacion')
             @if($proyecto->fase_actual === 'anteproyecto' && $proyecto->estado_anteproyecto !== 'aprobado')
                 <span class="badge {{ $proyecto->estado_anteproyecto === 'rechazado' ? 'badge-danger' : 'badge-warning' }}">{{ $proyecto->estado_anteproyecto === 'rechazado' ? 'Revisión rechazada' : 'Pendiente de revisión' }}</span>
+            @elseif($proyecto->fase_actual === 'anteproyecto' && ! $proyecto->documentos->contains(fn ($documento) => $documento->fase === 'avance_50' && $documento->mime_type === 'application/pdf' && $documento->tamano_bytes > 0))
+                <span class="badge badge-warning">Falta PDF de Avance 50%</span>
             @else
                 <details><summary class="btn btn-small">Admitir fase</summary><form method="POST" action="{{ route('ups.proyectos.admitirFase', $proyecto->id_proyecto) }}" class="card-body" style="position:absolute;z-index:2;width:min(320px,80vw);margin-top:6px;border:1px solid var(--border);border-radius:8px;background:#fff;box-shadow:0 8px 24px #17283a24">@csrf<div class="field"><label for="obs-{{ $proyecto->id_proyecto }}">Observaciones (opcional)</label><textarea id="obs-{{ $proyecto->id_proyecto }}" name="observaciones" maxlength="2000"></textarea></div><button class="btn btn-primary btn-small" type="submit">Confirmar admisión</button></form></details>
             @endif

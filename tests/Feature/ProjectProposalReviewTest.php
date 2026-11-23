@@ -7,7 +7,9 @@ use App\Models\HistorialFaseProyecto;
 use App\Models\Proyecto;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
 use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
@@ -31,6 +33,7 @@ class ProjectProposalReviewTest extends TestCase
 
     public function test_proposal_review_records_decisions_and_only_approved_proposals_can_advance(): void
     {
+        Storage::fake('expedientes_ups');
         $fechaRevision = Carbon::parse('2026-11-29 12:00:00');
         $this->travelTo($fechaRevision);
 
@@ -109,7 +112,7 @@ class ProjectProposalReviewTest extends TestCase
         ]);
         $this->get(route('ups.proyectos.show', $proyectoAprobado->id_proyecto))
             ->assertOk()
-            ->assertSee('Avanzar a Avance 50%');
+            ->assertSee('Adjunta el PDF de Avance 50% para poder continuar.');
         $this->post(route('ups.proyectos.admitirFase', $proyectoAprobado->id_proyecto), [
             'decision' => 'rechazar',
             'observaciones' => 'Revisión duplicada no permitida.',
@@ -119,6 +122,16 @@ class ProjectProposalReviewTest extends TestCase
             'fase_actual' => 'anteproyecto',
             'estado_anteproyecto' => 'aprobado',
         ]);
+
+        $this->post(route('ups.proyectos.documentos.store', $proyectoAprobado->id_proyecto), [
+            'fase' => 'avance_50',
+            'archivo' => UploadedFile::fake()->create('avance-50-qa10.pdf', 10, 'application/pdf'),
+        ])->assertRedirect()
+            ->assertSessionHas('success', 'El documento quedó guardado en el expediente privado.');
+
+        $this->get(route('ups.proyectos.show', $proyectoAprobado->id_proyecto))
+            ->assertOk()
+            ->assertSee('Avanzar a Avance 50%');
 
         $historialAprobacion = HistorialFaseProyecto::query()
             ->where('proyecto_id', $proyectoAprobado->id_proyecto)

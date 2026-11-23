@@ -163,6 +163,9 @@
         ];
         $infoFase = $nombresFases[$proyecto->fase_actual] ?? ['actual' => $proyecto->fase_actual, 'anterior' => null, 'ant_nombre' => null, 'siguiente' => null, 'sig_nombre' => null];
         $docFaseActual = $proyecto->documentos->firstWhere('fase', $proyecto->fase_actual);
+        $docAvance50 = $proyecto->documentos->first(fn ($documento) => $documento->fase === 'avance_50'
+            && $documento->mime_type === 'application/pdf'
+            && $documento->tamano_bytes > 0);
 
         // Si la fase actual es memoria_final y la memoria ya tiene documento registrado, sincronizar el documento
         if (! $docFaseActual && $proyecto->fase_actual === 'memoria_final' && $proyecto->memoria?->documento) {
@@ -481,10 +484,14 @@
                                     <strong>{{ ['pendiente' => 'Pendiente', 'aprobado' => 'Aprobado', 'rechazado' => 'Rechazado'][$proyecto->estado_anteproyecto] ?? 'Pendiente' }}</strong>
                                 </div>
                                 @if($proyecto->estado_anteproyecto === 'aprobado')
-                                    <form method="POST" action="{{ route('ups.proyectos.admitirFase', $proyecto->id_proyecto) }}" style="margin: 0;">
-                                        @csrf
-                                        <button class="btn btn-small" type="submit">Avanzar a {{ $infoFase['sig_nombre'] }} →</button>
-                                    </form>
+                                    @if($docAvance50)
+                                        <form method="POST" action="{{ route('ups.proyectos.admitirFase', $proyecto->id_proyecto) }}" style="margin: 0;">
+                                            @csrf
+                                            <button class="btn btn-small" type="submit">Avanzar a {{ $infoFase['sig_nombre'] }} →</button>
+                                        </form>
+                                    @else
+                                        <p class="muted" style="margin: 0; font-size: 11.5px;">Adjunta el PDF de Avance 50% para poder continuar.</p>
+                                    @endif
                                 @elseif(auth()->user()->hasRole('jefe_ups'))
                                     <form method="POST" action="{{ route('ups.proyectos.admitirFase', $proyecto->id_proyecto) }}" style="margin: 0 0 8px;">
                                         @csrf
